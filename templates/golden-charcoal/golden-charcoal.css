@@ -1,0 +1,480 @@
+.golden-charcoal {
+  --gc-sidebar-bg: #2d2d2d;
+  --gc-accent: #fdb913;
+  --gc-header-bg: #ebebeb;
+  --gc-text-dark: #2d2d2d;
+  --gc-text-muted: #777;
+  --gc-divider: #ccc;
+  --gc-skill-track: #555;
+}
+
+.golden-charcoal__page {
+  position: relative;
+  min-height: 100vh;
+  padding: 0;
+}
+
+.golden-charcoal__sheet {
+  position: relative;
+  margin: 0 auto;
+  max-width: 64rem;
+  background: #fff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+@media print {
+  .golden-charcoal__page {
+    padding: 0;
+  }
+
+  .golden-charcoal__sheet {
+    max-width: none;
+    box-shadow: none;
+  }
+}
+
+.golden-charcoal__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* Sidebar */
+.golden-charcoal__sidebar {
+  position: relative;
+  background: var(--gc-sidebar-bg);
+  color: #fff;
+  padding: 2rem 1.75rem 2.5rem;
+}
+
+.golden-charcoal__sidebar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--gc-divider);
+}
+
+.golden-charcoal__triangle-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 80px 80px 0 0;
+  border-color: var(--gc-accent) transparent transparent transparent;
+  z-index: 0;
+}
+
+.golden-charcoal__profile-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+  padding-top: 1.5rem;
+}
+
+.golden-charcoal__profile-image {
+  position: relative;
+  z-index: 1;
+  width: 120px;
+  height: 120px;
+  border-radius: 50% 50% 50% 0;
+  border: 4px solid #fff;
+  object-fit: cover;
+  background: var(--gc-sidebar-bg);
+}
+
+.golden-charcoal__sidebar-timeline,
+.golden-charcoal__main-timeline {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.golden-charcoal__main-timeline {
+  padding-top: 2rem;
+}
+
+.golden-charcoal__sidebar-timeline::before,
+.golden-charcoal__main-timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: var(--gc-accent);
+}
+
+.golden-charcoal__sidebar-section,
+.golden-charcoal__main-section {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.golden-charcoal__sidebar-section:last-child,
+.golden-charcoal__main-section:last-child {
+  margin-bottom: 0;
+}
+
+.golden-charcoal__sidebar-section::before,
+.golden-charcoal__main-section::before,
+.golden-charcoal__item::before {
+  content: '';
+  position: absolute;
+  left: -1.25rem;
+  top: 0;
+  width: 10px;
+  border-radius: 5px;
+  background: var(--gc-accent);
+  transform: translateX(-50%);
+}
+
+.golden-charcoal__sidebar-section::before,
+.golden-charcoal__main-section::before {
+  height: 30px;
+}
+
+.golden-charcoal__item {
+  position: relative;
+}
+
+.golden-charcoal__item::before {
+  height: 10px;
+}
+
+.golden-charcoal__sidebar-heading {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0 0 1rem;
+}
+
+.golden-charcoal__contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.golden-charcoal__contact-item:last-child {
+  margin-bottom: 0;
+}
+
+.golden-charcoal__contact-icon {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  color: var(--gc-accent);
+  margin-top: 0.125rem;
+}
+
+.golden-charcoal__education-item {
+  margin-bottom: 1.25rem;
+}
+
+.golden-charcoal__education-item:last-child {
+  margin-bottom: 0;
+}
+
+.golden-charcoal__education-school {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+}
+
+.golden-charcoal__education-detail {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.golden-charcoal__skill-item {
+  margin-bottom: 1rem;
+}
+
+.golden-charcoal__skill-item:last-child {
+  margin-bottom: 0;
+}
+
+.golden-charcoal__skill-name {
+  font-size: 0.8125rem;
+  margin: 0 0 0.375rem;
+}
+
+.golden-charcoal__skill-bar {
+  height: 6px;
+  background: var(--gc-skill-track);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.golden-charcoal__skill-fill {
+  height: 100%;
+  background: var(--gc-accent);
+  border-radius: 3px;
+}
+
+/* Main content */
+.golden-charcoal__main {
+  position: relative;
+  background: #fff;
+  padding: 0 1.75rem 2.5rem;
+}
+
+.golden-charcoal__triangle-bottom {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 80px 80px;
+  border-color: transparent transparent var(--gc-accent) transparent;
+  z-index: 0;
+}
+
+.golden-charcoal__header {
+  position: relative;
+  z-index: 1;
+  background: var(--gc-header-bg);
+  margin: 0 -1.75rem 2rem;
+  padding: 1.75rem 1.75rem 1.25rem;
+}
+
+.golden-charcoal__name {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.golden-charcoal__name-first {
+  color: var(--gc-text-dark);
+}
+
+.golden-charcoal__name-last {
+  color: var(--gc-accent);
+}
+
+.golden-charcoal__job-title {
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gc-text-muted);
+  margin: 0.5rem 0 0;
+}
+
+.golden-charcoal__section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.golden-charcoal__section-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--gc-accent);
+  color: var(--gc-text-dark);
+}
+
+.golden-charcoal__section-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gc-text-dark);
+  margin: 0;
+}
+
+.golden-charcoal__about-text {
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--gc-text-muted);
+  margin: 0;
+}
+
+.golden-charcoal__job-item {
+  margin-bottom: 1.75rem;
+}
+
+.golden-charcoal__job-item:last-child {
+  margin-bottom: 0;
+}
+
+.golden-charcoal__job-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.golden-charcoal__job-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gc-text-dark);
+  margin: 0;
+}
+
+.golden-charcoal__job-dates {
+  font-size: 0.8125rem;
+  color: var(--gc-text-muted);
+  white-space: nowrap;
+}
+
+.golden-charcoal__job-company {
+  font-size: 0.8125rem;
+  font-style: italic;
+  color: var(--gc-text-muted);
+  margin: 0 0 0.75rem;
+}
+
+.golden-charcoal__job-summary {
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--gc-text-muted);
+  margin: 0;
+}
+
+.golden-charcoal__job-highlights {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--gc-text-muted);
+}
+
+.golden-charcoal__job-highlights li {
+  margin-bottom: 0.25rem;
+}
+
+.golden-charcoal__job-highlights li:last-child {
+  margin-bottom: 0;
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .golden-charcoal__page {
+    padding: 2rem 0;
+  }
+
+  .golden-charcoal__layout {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+
+  .golden-charcoal__sidebar {
+    max-width: 320px;
+    padding: 0 2rem 2.5rem;
+  }
+
+  .golden-charcoal__triangle-top {
+    border-width: 295px 320px 0 0;
+  }
+
+  .golden-charcoal__profile-wrap {
+    padding: 0;
+    margin: 0;
+    height: 280px;
+    align-items: center;
+  }
+
+  .golden-charcoal__profile-image {
+    width: 180px;
+    height: 180px;
+  }
+
+  .golden-charcoal__main {
+    padding: 0 2rem 2.5rem;
+  }
+
+  .golden-charcoal__header {
+    margin: 0 -2rem 2rem;
+    padding: 2rem 2rem 1.25rem;
+  }
+
+  .golden-charcoal__name {
+    font-size: 2.25rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 1023px) {
+  .golden-charcoal__sheet {
+    position: relative;
+  }
+
+  .golden-charcoal__layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .golden-charcoal__sidebar,
+  .golden-charcoal__main {
+    display: contents;
+  }
+
+  .golden-charcoal__triangle-top {
+    order: 1;
+    z-index: 2;
+    border-width: 160px 160px 0 0;
+  }
+
+  .golden-charcoal__profile-wrap {
+    order: 2;
+    background: var(--gc-sidebar-bg);
+    margin-bottom: 0;
+    padding-bottom: 1rem;
+  }
+
+  .golden-charcoal__header {
+    order: 3;
+    margin: 0;
+    margin-bottom: 0;
+    padding-bottom: 2rem;
+  }
+
+  .golden-charcoal__sidebar-timeline {
+    order: 4;
+    background: var(--gc-sidebar-bg);
+    color: #fff;
+    padding: 2rem 1.75rem 2.5rem;
+  }
+
+  .golden-charcoal__sidebar-timeline::before,
+  .golden-charcoal__main-timeline::before {
+    left: 7px;
+  }
+
+  .golden-charcoal__main-timeline {
+    order: 5;
+    position: relative;
+    background: #fff;
+    padding: 2rem 1.75rem 2.5rem;
+  }
+
+  .golden-charcoal__triangle-bottom {
+    order: 6;
+  }
+}

@@ -1,0 +1,32 @@
+# Dependencies
+node_modules
+.next
+out
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build
+dist
+dist-ssr
+*.local
+
+# Prisma
+prisma/*.db
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Legacy (removed after migration)
+frontend/
+backend/
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
