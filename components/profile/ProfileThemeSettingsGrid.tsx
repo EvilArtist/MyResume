@@ -27,7 +27,8 @@ export function ProfileThemeSettingsGrid({
     theme.templateId === 'peach-sidebar' ||
     theme.templateId === 'yellow-sidebar' ||
     theme.templateId === 'green-sidebar' ||
-    theme.templateId === 'golden-charcoal';
+    theme.templateId === 'golden-charcoal' ||
+    theme.templateId === 'slate-gold';
 
   return (
     <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]">

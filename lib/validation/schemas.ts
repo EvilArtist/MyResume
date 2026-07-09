@@ -83,6 +83,7 @@ export const themeConfigSchema = z.object({
     'yellow-sidebar',
     'green-sidebar',
     'golden-charcoal',
+    'slate-gold',
   ]),
 });
 

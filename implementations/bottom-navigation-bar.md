@@ -4,8 +4,8 @@
 
 1. **Created `BottomNavBar` component** in [`components/navigation/BottomNavBar.tsx`](../components/navigation/BottomNavBar.tsx)
    - Pill-shaped container with circular ends (`rounded-full`)
-   - Each item is `150px` wide with auto height (`py-3` padding)
-   - On mobile, each item is `25%` (`w-1/4`) of the nav bar width; desktop keeps fixed widths (`150px` default, `104px` min for compact)
+   - Nav bar uses `w-max` so width fits its items; capped at `max-w-[calc(100vw-2rem)]` with horizontal scroll when needed
+   - Each item is `shrink-0` with horizontal padding (`px-4` default, `px-3` compact); desktop min width `104px`
    - Frosted glass styling: `rgba(255, 255, 255, 0.45)` background with `backdrop-filter: blur(20px) saturate(80%)`
    - Fixed at bottom center, hidden on print
    - Supports link items (`href`) and action items (`onClick`)
@@ -39,7 +39,7 @@
 
 2. **Guest home** (`http://localhost:3000`)
    - Confirm bottom-centered pill nav with Login and Register
-   - Each button is 150px wide
+   - Nav bar width wraps its items with no empty space on the right
    - Background is translucent white with blur effect
    - Login → `/login`, Register → `/register`
 

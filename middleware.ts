@@ -8,6 +8,14 @@ const protectedPaths = ['/account', '/cv', '/resumes'];
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  if (pathname === '/login') {
+    return NextResponse.redirect(new URL('/?auth=login', request.url));
+  }
+
+  if (pathname === '/register') {
+    return NextResponse.redirect(new URL('/?auth=register', request.url));
+  }
+
   if (pathname === '/dashboard' || pathname.startsWith('/dashboard/')) {
     return NextResponse.redirect(new URL('/', request.url));
   }
@@ -35,12 +43,12 @@ export async function middleware(request: NextRequest) {
 
   const token = request.cookies.get(AUTH_COOKIE_NAME)?.value;
   if (!token) {
-    return NextResponse.redirect(new URL('/login', request.url));
+    return NextResponse.redirect(new URL('/?auth=login', request.url));
   }
 
   const payload = await verifyAccessToken(token);
   if (!payload) {
-    const response = NextResponse.redirect(new URL('/login', request.url));
+    const response = NextResponse.redirect(new URL('/?auth=login', request.url));
     response.cookies.delete(AUTH_COOKIE_NAME);
     return response;
   }
@@ -50,6 +58,8 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
+    '/login',
+    '/register',
     '/dashboard/:path*',
     '/account/:path*',
     '/cv/:path*',

@@ -83,7 +83,8 @@ export interface ThemeConfig {
     | 'peach-sidebar'
     | 'yellow-sidebar'
     | 'green-sidebar'
-    | 'golden-charcoal';
+    | 'golden-charcoal'
+    | 'slate-gold';
 }
 
 export type TemplateId = ThemeConfig['templateId'];

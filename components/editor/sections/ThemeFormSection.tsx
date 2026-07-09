@@ -72,7 +72,8 @@ export function ThemeFormSection({ theme, onChange }: ThemeFormSectionProps) {
       {theme.templateId === 'peach-sidebar' ||
       theme.templateId === 'yellow-sidebar' ||
       theme.templateId === 'green-sidebar' ||
-      theme.templateId === 'golden-charcoal' ? (
+      theme.templateId === 'golden-charcoal' ||
+      theme.templateId === 'slate-gold' ? (
         <FormField label="Header background">
           <ColorInput
             value={theme.headerBackground}

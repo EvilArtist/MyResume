@@ -123,3 +123,72 @@ body {
   background-repeat: repeat;
   background-size: 606px 522px;
 }
+
+@keyframes home-auth-fly-in {
+  from {
+    transform: translateY(calc(100% + 1.5rem));
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes home-auth-fly-out {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(calc(100% + 1.5rem));
+    opacity: 0;
+  }
+}
+
+@keyframes bottom-nav-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bottom-nav-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.home-auth-form--enter {
+  animation: home-auth-fly-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.home-auth-form--exit {
+  animation: home-auth-fly-out 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.bottom-nav--enter {
+  animation: bottom-nav-fade-in 0.25s ease forwards;
+}
+
+.bottom-nav--exit {
+  animation: bottom-nav-fade-out 0.2s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-auth-form--enter,
+  .home-auth-form--exit,
+  .bottom-nav--enter,
+  .bottom-nav--exit {
+    animation: none;
+  }
+}

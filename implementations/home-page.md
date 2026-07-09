@@ -14,7 +14,12 @@
    - Template: `modern-two-column` (first template)
    - Background pattern: `light-gray-diagonal`
 
-3. **Home page** in [`app/page.tsx`](../app/page.tsx)
+3. **Demo profile image** in [`data/cvData.ts`](../data/cvData.ts)
+   - `createHomePreviewData()` picks a random man/woman image on the server
+   - `cvData.profileImage` keeps a stable default for other usages
+   - Home page is `force-dynamic` so each reload gets a new server-side random image
+
+4. **Home page** in [`app/page.tsx`](../app/page.tsx)
    - Renders the default CV using `renderTemplate()`
    - Shows Login and Get started links in the top-right corner
    - No longer redirects to `/dashboard`
@@ -32,6 +37,7 @@
    - Light gray diagonal background pattern
    - Modern two-column template
    - Name "My Resume" and job title "Build your professional CV."
+   - A profile image (randomly either the man or woman demo photo)
    - Profile section with product intro
    - No education section (or empty)
    - Skills with filled ratings (Professional CV 5/5, Sharing 4/5, etc.)

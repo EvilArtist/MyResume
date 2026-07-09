@@ -1,8 +1,10 @@
 import type { TemplateId, ThemeConfig } from '@/types/cv';
 import {
+  defaultTheme,
   goldenCharcoalThemeDefaults,
   greenSidebarThemeDefaults,
   peachSidebarThemeDefaults,
+  slateGoldThemeDefaults,
   yellowSidebarThemeDefaults,
 } from '@/data/themeConfig';
 
@@ -20,7 +22,16 @@ export const TEMPLATE_OPTIONS: {
     label: 'Golden charcoal',
     navLabel: 'Golden',
   },
+  { id: 'slate-gold', label: 'Slate gold', navLabel: 'Slate' },
 ];
+
+export function buildThemeForTemplate(templateId: TemplateId): ThemeConfig {
+  return {
+    ...defaultTheme,
+    templateId,
+    ...applyTemplateDefaults(templateId),
+  };
+}
 
 export function applyTemplateDefaults(
   templateId: TemplateId,
@@ -39,6 +50,10 @@ export function applyTemplateDefaults(
 
   if (templateId === 'golden-charcoal') {
     return goldenCharcoalThemeDefaults;
+  }
+
+  if (templateId === 'slate-gold') {
+    return slateGoldThemeDefaults;
   }
 
   return {

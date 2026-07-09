@@ -1,5 +1,16 @@
 import type { CvData } from '../types/cv';
 
+const DEMO_PROFILE_IMAGES = [
+  '/assets/man_profile.png',
+  '/assets/women_profile.png',
+] as const;
+
+export function pickRandomProfileImage(): string {
+  return DEMO_PROFILE_IMAGES[
+    Math.floor(Math.random() * DEMO_PROFILE_IMAGES.length)
+  ];
+}
+
 export const emptyCvData: CvData = {
   fullName: '',
   jobTitle: '',
@@ -20,7 +31,7 @@ export const emptyCvData: CvData = {
 export const cvData: CvData = {
   fullName: 'My Resume',
   jobTitle: 'Build your professional CV.',
-  profileImage: '/assets/profile.png',
+  profileImage: DEMO_PROFILE_IMAGES[0],
   profile:
     'Introduce My Resume — a modern CV builder that helps you create, customize, and share a professional resume in minutes. Pick a template, edit your content, and publish a shareable link recruiters can open instantly.',
   contact: {
@@ -62,3 +73,10 @@ export const cvData: CvData = {
     },
   ],
 };
+
+export function createHomePreviewData(): CvData {
+  return {
+    ...cvData,
+    profileImage: pickRandomProfileImage(),
+  };
+}

@@ -3,6 +3,7 @@ import { GoldenCharcoalTemplate } from './golden-charcoal/GoldenCharcoalTemplate
 import { GreenSidebarTemplate } from './green-sidebar/GreenSidebarTemplate';
 import { ModernTwoColumnTemplate } from './modern-two-column/ModernTwoColumnTemplate';
 import { PeachSidebarTemplate } from './peach-sidebar/PeachSidebarTemplate';
+import { SlateGoldTemplate } from './slate-gold/SlateGoldTemplate';
 import { YellowSidebarTemplate } from './yellow-sidebar/YellowSidebarTemplate';
 
 const templates = {
@@ -11,6 +12,7 @@ const templates = {
   'yellow-sidebar': YellowSidebarTemplate,
   'green-sidebar': GreenSidebarTemplate,
   'golden-charcoal': GoldenCharcoalTemplate,
+  'slate-gold': SlateGoldTemplate,
 } as const;
 
 export function renderTemplate(id: TemplateId, props: TemplateProps) {

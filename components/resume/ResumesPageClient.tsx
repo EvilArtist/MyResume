@@ -136,7 +136,7 @@ export function ResumesPageClient() {
             label: 'Logout',
             icon: <LogOut className="h-4 w-4" />,
             onClick: () => {
-              void logout().then(() => router.push('/login'));
+              void logout().then(() => router.push('/'));
             },
           },
         ]}

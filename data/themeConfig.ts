@@ -47,3 +47,13 @@ export const goldenCharcoalThemeDefaults: Pick<
   accentColor: '#fdb913',
   headerBackground: '#ebebeb',
 };
+
+export const slateGoldThemeDefaults: Pick<
+  ThemeConfig,
+  'sidebarBackground' | 'accentColor' | 'headerBackground' | 'pageBackground'
+> = {
+  pageBackground: { type: 'solid', color: '#e8e8e8' },
+  sidebarBackground: '#2c4a63',
+  accentColor: '#c4a052',
+  headerBackground: '#2c4a63',
+};

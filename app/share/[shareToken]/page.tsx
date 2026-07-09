@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { SharedCvBottomNav } from '@/components/cv/SharedCvBottomNav';
 import { getSharedCv } from '@/lib/services/public.service';
 import { renderTemplate } from '@/templates';
 import type { CvData, ThemeConfig } from '@/types/cv';
@@ -40,7 +41,12 @@ export default async function PublicCvPage({ params }: PublicCvPageProps) {
     const data = result.cvData as unknown as CvData;
     const theme = result.themeConfig as unknown as ThemeConfig;
 
-    return renderTemplate(theme.templateId, { data, theme });
+    return (
+      <>
+        {renderTemplate(theme.templateId, { data, theme })}
+        <SharedCvBottomNav />
+      </>
+    );
   } catch {
     notFound();
   }
