@@ -32,7 +32,7 @@ export function PeachSidebarTemplate({ data, theme }: TemplateProps) {
           contact={data.contact}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(280px,1fr)_minmax(0,2fr)]">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(280px,1fr)_minmax(0,2fr)] print:grid-cols-[minmax(280px,1fr)_minmax(0,2fr)]">
           <CvSidebar profile={data.profile} skills={data.skills} />
           <MainContent
             education={data.education}

@@ -3,11 +3,13 @@ import { useState } from 'react';
 import type { CvData } from '../../../types/cv';
 import { EditorAccordionItem } from '../EditorAccordionItem';
 import { truncateText } from '../editorUtils';
+import type { CvFormFieldErrors } from '@/lib/validation/cvFormValidation';
 import { FormField, TextArea, TextInput } from '../FormField';
 
 interface ExperienceFormSectionProps {
   data: CvData;
   onChange: (updater: (current: CvData) => CvData) => void;
+  errors?: CvFormFieldErrors['experience'];
 }
 
 const emptyExperience = {
@@ -25,10 +27,11 @@ function highlightsToText(highlights: string[]): string {
 }
 
 function textToHighlights(text: string): string[] {
-  return text
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean);
+  if (!text) {
+    return [];
+  }
+
+  return text.split('\n');
 }
 
 function formatYearRange(startYear: number, endYear: number | null): string {
@@ -38,6 +41,7 @@ function formatYearRange(startYear: number, endYear: number | null): string {
 export function ExperienceFormSection({
   data,
   onChange,
+  errors,
 }: ExperienceFormSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -106,9 +110,10 @@ export function ExperienceFormSection({
               </FormField>
             </div>
 
-            <FormField label="Title">
+            <FormField label="Title" error={errors?.[index]?.title}>
               <TextInput
                 value={item.title}
+                hasError={Boolean(errors?.[index]?.title)}
                 onChange={(event) =>
                   onChange((current) => ({
                     ...current,
@@ -120,9 +125,10 @@ export function ExperienceFormSection({
               />
             </FormField>
 
-            <FormField label="Company">
+            <FormField label="Company" error={errors?.[index]?.company}>
               <TextInput
                 value={item.company}
+                hasError={Boolean(errors?.[index]?.company)}
                 onChange={(event) =>
                   onChange((current) => ({
                     ...current,
@@ -150,9 +156,10 @@ export function ExperienceFormSection({
               />
             </FormField>
 
-            <FormField label="Summary">
+            <FormField label="Summary" error={errors?.[index]?.summary}>
               <TextArea
                 value={item.summary}
+                hasError={Boolean(errors?.[index]?.summary)}
                 onChange={(event) =>
                   onChange((current) => ({
                     ...current,

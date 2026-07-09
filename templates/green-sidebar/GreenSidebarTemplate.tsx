@@ -25,7 +25,7 @@ export function GreenSidebarTemplate({ data, theme }: TemplateProps) {
       />
 
       <div className="relative mx-auto max-w-5xl bg-white shadow-lg print:max-w-none print:shadow-none">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(260px,1fr)_minmax(0,2fr)]">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(260px,1fr)_minmax(0,2fr)] print:grid-cols-[minmax(260px,1fr)_minmax(0,2fr)]">
           <CvSidebar
             fullName={data.fullName}
             profileImage={data.profileImage}

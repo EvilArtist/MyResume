@@ -3,12 +3,14 @@ import { useState } from 'react';
 import type { CvData, SkillItem } from '../../../types/cv';
 import { EditorAccordionItem } from '../EditorAccordionItem';
 import { truncateText } from '../editorUtils';
+import type { CvFormFieldErrors } from '@/lib/validation/cvFormValidation';
 import { FormField, TextInput } from '../FormField';
 import { SkillLevelPicker } from '../SkillLevelPicker';
 
 interface SkillsFormSectionProps {
   data: CvData;
   onChange: (updater: (current: CvData) => CvData) => void;
+  errors?: CvFormFieldErrors['skills'];
 }
 
 const emptySkill: SkillItem = {
@@ -16,7 +18,11 @@ const emptySkill: SkillItem = {
   level: 1,
 };
 
-export function SkillsFormSection({ data, onChange }: SkillsFormSectionProps) {
+export function SkillsFormSection({
+  data,
+  onChange,
+  errors,
+}: SkillsFormSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -47,9 +53,10 @@ export function SkillsFormSection({ data, onChange }: SkillsFormSectionProps) {
             }}
             removeLabel={`Remove skill ${index + 1}`}
           >
-            <FormField label="Name">
+            <FormField label="Name" error={errors?.[index]?.name}>
               <TextInput
                 value={item.name}
+                hasError={Boolean(errors?.[index]?.name)}
                 onChange={(event) =>
                   onChange((current) => ({
                     ...current,

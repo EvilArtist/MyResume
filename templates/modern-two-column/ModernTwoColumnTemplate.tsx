@@ -35,7 +35,7 @@ export function ModernTwoColumnTemplate({ data, theme }: TemplateProps) {
           contact={data.contact}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr]">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] print:grid-cols-[1fr_2fr]">
           <CvSidebar
             profile={data.profile}
             education={data.education}

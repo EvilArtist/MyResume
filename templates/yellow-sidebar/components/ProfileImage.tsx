@@ -12,7 +12,7 @@ export function ProfileImage({ src, alt, className = '' }: ProfileImageProps) {
       <img
         src={src}
         alt={alt}
-        className="block h-24 w-24 rounded-full object-cover lg:h-32 lg:w-32"
+        className="block h-24 w-24 rounded-full object-cover lg:h-32 lg:w-32 print:h-32 print:w-32"
       />
     </div>
   );

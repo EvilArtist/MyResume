@@ -4,7 +4,7 @@ import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
-import { HoneypotField } from '@/components/auth/HoneypotField';
+import { HoneypotField, useHoneypotField } from '@/components/auth/HoneypotField';
 import { ApiError } from '@/services/apiClient';
 
 export default function RegisterPage() {
@@ -13,7 +13,7 @@ export default function RegisterPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [website, setWebsite] = useState('');
+  const [website, setWebsite] = useHoneypotField();
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -23,8 +23,8 @@ export default function RegisterPage() {
     setError(null);
 
     try {
-      await register(email, password, name || undefined, website);
-      router.push('/dashboard');
+      await register(email.trim(), password, name || undefined, website || undefined);
+      router.push('/');
     } catch (submitError) {
       setError(
         submitError instanceof ApiError

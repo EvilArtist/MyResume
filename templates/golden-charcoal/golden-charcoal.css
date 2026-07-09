@@ -32,6 +32,76 @@
     max-width: none;
     box-shadow: none;
   }
+
+  .golden-charcoal__layout {
+    display: grid !important;
+    grid-template-columns: 320px minmax(0, 1fr) !important;
+  }
+
+  .golden-charcoal__sidebar,
+  .golden-charcoal__main {
+    display: block !important;
+  }
+
+  .golden-charcoal__sidebar {
+    max-width: 320px;
+    padding: 0 2rem 2.5rem;
+  }
+
+  .golden-charcoal__main {
+    padding: 0 2rem 2.5rem;
+  }
+
+  .golden-charcoal__triangle-top {
+    border-width: 295px 320px 0 0;
+    order: unset;
+  }
+
+  .golden-charcoal__profile-wrap {
+    order: unset;
+    padding: 0;
+    margin: 0;
+    height: 280px;
+    align-items: center;
+    background: transparent;
+  }
+
+  .golden-charcoal__profile-image {
+    width: 180px;
+    height: 180px;
+  }
+
+  .golden-charcoal__header {
+    order: unset;
+    margin: 0 -2rem 2rem;
+    padding: 2rem 2rem 1.25rem;
+  }
+
+  .golden-charcoal__name {
+    font-size: 2.25rem;
+  }
+
+  .golden-charcoal__sidebar-timeline,
+  .golden-charcoal__main-timeline {
+    order: unset;
+    position: relative;
+    background: transparent;
+    padding: 2rem 0 0;
+  }
+
+  .golden-charcoal__sidebar-timeline {
+    padding: 0;
+    color: #fff;
+  }
+
+  .golden-charcoal__sidebar-timeline::before,
+  .golden-charcoal__main-timeline::before {
+    left: 0;
+  }
+
+  .golden-charcoal__triangle-bottom {
+    order: unset;
+  }
 }
 
 .golden-charcoal__layout {

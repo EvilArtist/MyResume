@@ -1,99 +1,63 @@
 import type { CvData } from '../types/cv';
 
-export const cvData: CvData = {
-  fullName: 'Truong Thi Thanh Phuong',
-  jobTitle: 'Senior Software Developer',
-  profileImage: "/assets/profile.png",
-  profile:
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+export const emptyCvData: CvData = {
+  fullName: '',
+  jobTitle: '',
+  profileImage: null,
+  profile: '',
   contact: {
-    phone: '+123 4567 893',
-    email: 'yourmailid@domain.com',
-    address: 'street, state/country, zip code Number with country 4568 USA',
+    phone: '',
+    email: '',
+    address: '',
+    links: [],
+  },
+  education: [],
+  skills: [],
+  certifications: [],
+  experience: [],
+};
+
+export const cvData: CvData = {
+  fullName: 'My Resume',
+  jobTitle: 'Build your professional CV.',
+  profileImage: '/assets/profile.png',
+  profile:
+    'Introduce My Resume — a modern CV builder that helps you create, customize, and share a professional resume in minutes. Pick a template, edit your content, and publish a shareable link recruiters can open instantly.',
+  contact: {
+    phone: '',
+    email: 'hello@myresume.app',
+    address: 'Available online — create your CV anywhere',
     links: [
-      { id: 'contact-website', type: 'website', value: 'www.yourwebsite.com' },
-      { id: 'contact-linkedin', type: 'linkedin', value: 'linkedin.com/in/yourprofile' },
-      { id: 'contact-github', type: 'github', value: 'github.com/yourusername' },
-      { id: 'contact-facebook', type: 'facebook', value: 'facebook.com/yourprofile' },
-      { id: 'contact-zalo', type: 'zalo', value: '0123456789' },
+      { id: 'contact-website', type: 'website', value: 'www.myresume.app' },
+      { id: 'contact-github', type: 'github', value: 'github.com/myresume' },
     ],
   },
-  education: [
-    {
-      startYear: 2012,
-      endYear: 2015,
-      degree: 'Masters in Computer Engi.',
-      institution: 'University / College Name',
-    },
-    {
-      startYear: 2009,
-      endYear: 2012,
-      degree: 'Bachelors in Computer Engi.',
-      institution: 'University / College Name',
-    },
-    {
-      startYear: 2005,
-      endYear: 2009,
-      degree: 'Diploma in Computer Engi.',
-      institution: 'University / College Name',
-    },
-  ],
+  education: [],
   skills: [
-    { name: 'MS Office', level: 4 },
-    { name: 'Creative Suite', level: 2 },
-    { name: 'Email Marketing', level: 3 },
-    { name: 'AutoCAD (3D)', level: 4 },
-    { name: 'Email Marketing', level: 3 },
-    { name: 'AutoCAD (3D)', level: 4 },
+    { name: 'Professional CV', level: 5 },
+    { name: 'Sharing', level: 4 },
+    { name: 'Customize', level: 4 },
+    { name: 'Template Design', level: 5 },
+    { name: 'ATS-Friendly Layout', level: 4 },
+    { name: 'Real-time Preview', level: 5 },
+    { name: 'Print Ready', level: 4 },
+    { name: 'Recruiter-Ready Formatting', level: 5 },
   ],
-  certifications: [
-    {
-      name: 'Certified Sales Professional',
-      organization: 'National Association of Sales Professionals',
-    },
-    {
-      name: 'CRM Specialist',
-      organization: 'Salesforce Academy',
-    },
-  ],
+  certifications: [],
   experience: [
     {
-      startYear: 2004,
+      startYear: 2026,
       endYear: null,
-      title: 'Job Position / Title',
-      company: 'Company Name',
-      location: 'Washington Dc, Usa',
+      title: 'First Release',
+      company: 'V1.0.0',
+      location: 'My Resume',
       summary:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+        'The first public release of My Resume — a full-stack CV builder with multiple templates, live editing, profile image uploads, and one-click public sharing.',
       highlights: [
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      ],
-    },
-    {
-      startYear: 2000,
-      endYear: 2004,
-      title: 'Job Position / Title',
-      company: 'Company Name',
-      location: 'Washington Dc, Usa',
-      summary:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
-      highlights: [
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      ],
-    },
-    {
-      startYear: 1996,
-      endYear: 2000,
-      title: 'Job Position / Title',
-      company: 'Company Name',
-      location: 'Washington Dc, Usa',
-      summary:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
-      highlights: [
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        'Launched the modern two-column template with light gray diagonal background.',
+        'Added cookie-based auth, dashboard, and CV editor with real-time preview.',
+        'Enabled public share links with server-rendered CV pages for fast recruiter access.',
+        'Integrated Vercel Blob storage for profile images and PostgreSQL for persistent CV data.',
       ],
     },
   ],

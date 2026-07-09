@@ -1,10 +1,12 @@
 import { Plus, Trash2 } from 'lucide-react';
 import type { CertificationItem, CvData } from '../../../types/cv';
+import type { CvFormFieldErrors } from '@/lib/validation/cvFormValidation';
 import { FormField, TextInput } from '../FormField';
 
 interface CertificationsFormSectionProps {
   data: CvData;
   onChange: (updater: (current: CvData) => CvData) => void;
+  errors?: CvFormFieldErrors['certifications'];
 }
 
 const emptyCertification: CertificationItem = {
@@ -15,6 +17,7 @@ const emptyCertification: CertificationItem = {
 export function CertificationsFormSection({
   data,
   onChange,
+  errors,
 }: CertificationsFormSectionProps) {
   return (
     <div className="space-y-4">
@@ -42,9 +45,10 @@ export function CertificationsFormSection({
             </button>
           </div>
 
-          <FormField label="Name">
+          <FormField label="Name" error={errors?.[index]?.name}>
             <TextInput
               value={item.name}
+              hasError={Boolean(errors?.[index]?.name)}
               onChange={(event) =>
                 onChange((current) => ({
                   ...current,
@@ -56,9 +60,10 @@ export function CertificationsFormSection({
             />
           </FormField>
 
-          <FormField label="Organization">
+          <FormField label="Organization" error={errors?.[index]?.organization}>
             <TextInput
               value={item.organization}
+              hasError={Boolean(errors?.[index]?.organization)}
               onChange={(event) =>
                 onChange((current) => ({
                   ...current,

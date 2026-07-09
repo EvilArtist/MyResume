@@ -3,10 +3,28 @@ import type { NextRequest } from 'next/server';
 import { verifyAccessToken } from '@/lib/auth/jwt';
 import { AUTH_COOKIE_NAME } from '@/lib/auth/session';
 
-const protectedPaths = ['/dashboard', '/account', '/cv'];
+const protectedPaths = ['/account', '/cv', '/resumes'];
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (pathname === '/dashboard' || pathname.startsWith('/dashboard/')) {
+    return NextResponse.redirect(new URL('/', request.url));
+  }
+
+  if (pathname === '/profiles' || pathname.startsWith('/profiles/')) {
+    if (pathname === '/profiles/new') {
+      return NextResponse.redirect(new URL('/resumes', request.url));
+    }
+    const resumesPath = pathname.replace(/^\/profiles/, '/resumes');
+    return NextResponse.redirect(new URL(resumesPath, request.url));
+  }
+
+  if (pathname.startsWith('/cv/')) {
+    const resumePath = pathname.replace(/^\/cv/, '/resumes');
+    return NextResponse.redirect(new URL(resumePath, request.url));
+  }
+
   const isProtected = protectedPaths.some(
     (path) => pathname === path || pathname.startsWith(`${path}/`),
   );
@@ -31,5 +49,11 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/account/:path*', '/cv/:path*'],
+  matcher: [
+    '/dashboard/:path*',
+    '/account/:path*',
+    '/cv/:path*',
+    '/profiles/:path*',
+    '/resumes/:path*',
+  ],
 };

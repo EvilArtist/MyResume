@@ -18,12 +18,23 @@ body {
 }
 
 @media print {
+  @page {
+    margin: 0;
+    size: auto;
+  }
+
   body {
     background: white;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .background {
     display: none;
+  }
+
+  .cv-theme {
+    min-height: auto;
   }
 }
 

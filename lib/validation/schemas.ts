@@ -1,14 +1,27 @@
 import { z } from 'zod';
+import { isValidEmail, isValidPhoneNumber } from '@/lib/validation/cvFormValidation';
+
+export const phoneSchema = z
+  .string()
+  .trim()
+  .min(1, 'Phone number is required')
+  .refine(isValidPhoneNumber, 'Enter a valid phone number');
+
+export const emailSchema = z
+  .string()
+  .trim()
+  .min(1, 'Email is required')
+  .refine(isValidEmail, 'Enter a valid email address');
 
 export const contactLinkSchema = z.object({
   id: z.string(),
   type: z.enum(['facebook', 'linkedin', 'github', 'zalo', 'website']),
-  value: z.string(),
+  value: z.string().trim().min(1, 'Value is required'),
 });
 
 export const contactInfoSchema = z.object({
-  phone: z.string(),
-  email: z.string(),
+  phone: phoneSchema,
+  email: emailSchema,
   address: z.string(),
   links: z.array(contactLinkSchema),
 });
@@ -16,32 +29,32 @@ export const contactInfoSchema = z.object({
 export const educationItemSchema = z.object({
   startYear: z.number().int(),
   endYear: z.number().int(),
-  degree: z.string(),
-  institution: z.string(),
+  degree: z.string().trim().min(1, 'Degree is required'),
+  institution: z.string().trim().min(1, 'Institution is required'),
 });
 
 export const skillItemSchema = z.object({
-  name: z.string(),
+  name: z.string().trim().min(1, 'Name is required'),
   level: z.number().int().min(1).max(5),
 });
 
 export const certificationItemSchema = z.object({
-  name: z.string(),
-  organization: z.string(),
+  name: z.string().trim().min(1, 'Name is required'),
+  organization: z.string().trim().min(1, 'Organization is required'),
 });
 
 export const experienceItemSchema = z.object({
   startYear: z.number().int(),
   endYear: z.number().nullable(),
-  title: z.string(),
-  company: z.string(),
+  title: z.string().trim().min(1, 'Title is required'),
+  company: z.string().trim().min(1, 'Company is required'),
   location: z.string(),
-  summary: z.string(),
+  summary: z.string().trim().min(1, 'Summary is required'),
   highlights: z.array(z.string()),
 });
 
 export const cvDataSchema = z.object({
-  fullName: z.string(),
+  fullName: z.string().trim().min(1, 'Full name is required'),
   jobTitle: z.string(),
   profileImage: z.string().nullable().optional(),
   profile: z.string(),
@@ -74,14 +87,14 @@ export const themeConfigSchema = z.object({
 });
 
 export const registerSchema = z.object({
-  email: z.string().email(),
+  email: z.string().trim().email(),
   password: z.string().min(8),
   name: z.string().optional(),
   website: z.string().optional(),
 });
 
 export const loginSchema = z.object({
-  email: z.string().email(),
+  email: z.string().trim().email(),
   password: z.string().min(1),
   website: z.string().optional(),
 });
@@ -103,7 +116,7 @@ export const updateProfileSchema = z.object({
 });
 
 export const createCvSchema = z.object({
-  name: z.string().min(1),
+  name: z.string(),
   cvData: cvDataSchema,
   themeConfig: themeConfigSchema,
   profileId: z.string().optional(),

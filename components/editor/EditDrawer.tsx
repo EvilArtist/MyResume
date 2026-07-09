@@ -1,4 +1,5 @@
 import type { CvData, ThemeConfig } from '../../types/cv';
+import type { CvFormFieldErrors } from '@/lib/validation/cvFormValidation';
 import { SectionSwiper } from './SectionSwiper';
 import { EducationFormSection } from './sections/EducationFormSection';
 import { ContactFormSection } from './sections/ContactFormSection';
@@ -21,7 +22,7 @@ interface EditDrawerProps {
   isOpen: boolean;
   draftData: CvData;
   draftTheme: ThemeConfig;
-  saveError: string | null;
+  fieldErrors?: CvFormFieldErrors;
   onClose: () => void;
   onDataChange: (updater: (current: CvData) => CvData) => void;
   onThemeChange: (updater: (current: ThemeConfig) => ThemeConfig) => void;
@@ -41,7 +42,7 @@ export function EditDrawer({
   isOpen,
   draftData,
   draftTheme,
-  saveError,
+  fieldErrors,
   onClose,
   onDataChange,
   onThemeChange,
@@ -67,9 +68,6 @@ export function EditDrawer({
           <p className="mt-1 text-xs text-gray-600">
             Changes preview live on the CV.
           </p>
-          {saveError ? (
-            <p className="mt-2 text-xs text-red-600">{saveError}</p>
-          ) : null}
         </div>
 
         <SectionSwiper
@@ -78,30 +76,51 @@ export function EditDrawer({
             switch (section.id) {
               case 'profile':
                 return (
-                  <ProfileFormSection data={draftData} onChange={onDataChange} />
+                  <ProfileFormSection
+                    data={draftData}
+                    errors={fieldErrors}
+                    onChange={onDataChange}
+                  />
                 );
               case 'contact':
                 return (
-                  <ContactFormSection data={draftData} onChange={onDataChange} />
+                  <ContactFormSection
+                    data={draftData}
+                    errors={fieldErrors}
+                    onChange={onDataChange}
+                  />
                 );
               case 'education':
                 return (
-                  <EducationFormSection data={draftData} onChange={onDataChange} />
+                  <EducationFormSection
+                    data={draftData}
+                    errors={fieldErrors?.education}
+                    onChange={onDataChange}
+                  />
                 );
               case 'skills':
                 return (
-                  <SkillsFormSection data={draftData} onChange={onDataChange} />
+                  <SkillsFormSection
+                    data={draftData}
+                    errors={fieldErrors?.skills}
+                    onChange={onDataChange}
+                  />
                 );
               case 'certifications':
                 return (
                   <CertificationsFormSection
                     data={draftData}
+                    errors={fieldErrors?.certifications}
                     onChange={onDataChange}
                   />
                 );
               case 'experience':
                 return (
-                  <ExperienceFormSection data={draftData} onChange={onDataChange} />
+                  <ExperienceFormSection
+                    data={draftData}
+                    errors={fieldErrors?.experience}
+                    onChange={onDataChange}
+                  />
                 );
               case 'theme':
                 return (

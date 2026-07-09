@@ -15,7 +15,7 @@ export function CvSidebar({ profile, education, skills }: CvSidebarProps) {
   const hasSkills = skills.length > 0;
 
   return (
-    <aside className="bg-[var(--cv-sidebar-bg)] px-6 py-10 lg:px-8">
+    <aside className="bg-[var(--cv-sidebar-bg)] px-6 py-10 lg:px-8 print:px-8">
       {hasProfile ? (
         <section className="mb-10">
           <SectionHeading title="Profile" icon={<UserRound className="h-4 w-4" />} />

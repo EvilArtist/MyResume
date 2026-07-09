@@ -1,11 +1,9 @@
 import type { PageBackground, PatternName, TemplateId, ThemeConfig } from '../../../types/cv';
-import {
-  goldenCharcoalThemeDefaults,
-  greenSidebarThemeDefaults,
-  peachSidebarThemeDefaults,
-  yellowSidebarThemeDefaults,
-} from '../../../data/themeConfig';
 import { ColorInput, FormField, SelectInput, TextInput } from '../FormField';
+import {
+  applyTemplateDefaults,
+  TEMPLATE_OPTIONS,
+} from '@/components/profile/themeUtils';
 
 interface ThemeFormSectionProps {
   theme: ThemeConfig;
@@ -21,30 +19,6 @@ function createPageBackground(type: PageBackground['type']): PageBackground {
     case 'pattern':
       return { type: 'pattern', pattern: 'light-gray-diagonal' };
   }
-}
-
-function applyTemplateDefaults(templateId: TemplateId): Partial<ThemeConfig> {
-  if (templateId === 'peach-sidebar') {
-    return peachSidebarThemeDefaults;
-  }
-
-  if (templateId === 'yellow-sidebar') {
-    return yellowSidebarThemeDefaults;
-  }
-
-  if (templateId === 'green-sidebar') {
-    return greenSidebarThemeDefaults;
-  }
-
-  if (templateId === 'golden-charcoal') {
-    return goldenCharcoalThemeDefaults;
-  }
-
-  return {
-    sidebarBackground: '#e5e5e5',
-    accentColor: '#2b2b2b',
-    headerBackground: '#f5b792',
-  };
 }
 
 export function ThemeFormSection({ theme, onChange }: ThemeFormSectionProps) {
@@ -63,11 +37,11 @@ export function ThemeFormSection({ theme, onChange }: ThemeFormSectionProps) {
             }))
           }
         >
-          <option value="modern-two-column">Modern two column</option>
-          <option value="peach-sidebar">Peach sidebar</option>
-          <option value="yellow-sidebar">Yellow sidebar</option>
-          <option value="green-sidebar">Green sidebar</option>
-          <option value="golden-charcoal">Golden charcoal</option>
+          {TEMPLATE_OPTIONS.map((template) => (
+            <option key={template.id} value={template.id}>
+              {template.label}
+            </option>
+          ))}
         </SelectInput>
       </FormField>
 

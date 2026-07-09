@@ -3,13 +3,13 @@
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { changePassword } from '@/services/authService';
-import { HoneypotField } from '@/components/auth/HoneypotField';
+import { HoneypotField, useHoneypotField } from '@/components/auth/HoneypotField';
 import { ApiError } from '@/services/apiClient';
 
 export default function AccountPage() {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
-  const [website, setWebsite] = useState('');
+  const [website, setWebsite] = useHoneypotField();
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -24,7 +24,7 @@ export default function AccountPage() {
       const result = await changePassword({
         currentPassword,
         newPassword,
-        website,
+        website: website || undefined,
       });
       setMessage(result.message);
       setCurrentPassword('');
@@ -45,8 +45,8 @@ export default function AccountPage() {
       <div className="mx-auto max-w-md">
         <div className="mb-4 flex items-center justify-between">
           <h1 className="text-2xl font-semibold text-gray-900">Account</h1>
-          <Link href="/dashboard" className="text-sm text-blue-600 hover:underline">
-            Back to dashboard
+          <Link href="/" className="text-sm text-blue-600 hover:underline">
+            Back to home
           </Link>
         </div>
 

@@ -1,18 +1,14 @@
 import { Globe, Mail, MapPin, Phone, type LucideIcon } from 'lucide-react';
 import type { ContactInfo, OptionalContactFieldType } from '../../../types/cv';
-import facebookIcon from '@/assets/facebook.svg';
-import githubIcon from '@/assets/github.svg';
-import linkedinIcon from '@/assets/linkedin.svg';
-import zaloIcon from '@/assets/zalo.svg';
 
 const OPTIONAL_CONTACT_ICON_SRC: Record<
   Exclude<OptionalContactFieldType, 'website'>,
   string
 > = {
-  facebook: facebookIcon,
-  linkedin: linkedinIcon,
-  github: githubIcon,
-  zalo: zaloIcon,
+  facebook: '/assets/facebook.svg',
+  linkedin: '/assets/linkedin.svg',
+  github: '/assets/github.svg',
+  zalo: '/assets/zalo.svg',
 };
 
 type ContactRow =

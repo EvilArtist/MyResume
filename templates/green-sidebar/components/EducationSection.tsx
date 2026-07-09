@@ -18,7 +18,7 @@ export function EducationSection({ education }: EducationSectionProps) {
         {education.map((item) => (
           <article
             key={`${item.degree}-${item.startYear}`}
-            className="grid grid-cols-1 gap-3 md:grid-cols-[110px_1fr]"
+            className="grid grid-cols-1 gap-3 md:grid-cols-[110px_1fr] print:grid-cols-[110px_1fr]"
           >
             <p className="text-xs text-gray-500">{item.endYear}</p>
 

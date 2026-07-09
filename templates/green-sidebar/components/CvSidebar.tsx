@@ -24,14 +24,14 @@ export function CvSidebar({
   const hasSkills = skills.length > 0;
 
   return (
-    <aside className="bg-[var(--cv-sidebar-bg)] px-6 py-8 text-white lg:px-8 lg:py-10">
+    <aside className="bg-[var(--cv-sidebar-bg)] px-6 py-8 text-white lg:px-8 lg:py-10 print:px-8 print:py-10">
       {hasProfileImage ? (
         <div className="mb-6">
           <ProfileImage src={profileImage!} alt={fullName} />
         </div>
       ) : null}
 
-      <h1 className="mb-8 text-center text-2xl font-bold text-white lg:text-3xl">
+      <h1 className="mb-8 text-center text-2xl font-bold text-white lg:text-3xl print:text-3xl">
         {fullName}
       </h1>
 

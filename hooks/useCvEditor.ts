@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useToast } from '@/components/toast/ToastProvider';
 import { saveCv } from '../services/cvService';
+import {
+  validateCvFormData,
+  type CvFormFieldErrors,
+} from '@/lib/validation/cvFormValidation';
 import type { CvData, ThemeConfig } from '../types/cv';
 
 function cloneCvData(data: CvData): CvData {
@@ -21,7 +26,7 @@ interface UseCvEditorResult {
   draftTheme: ThemeConfig | null;
   isEditing: boolean;
   isSaving: boolean;
-  saveError: string | null;
+  fieldErrors: CvFormFieldErrors;
   startEdit: () => void;
   closeEdit: () => void;
   save: () => Promise<void>;
@@ -35,13 +40,14 @@ export function useCvEditor(
   savedTheme: ThemeConfig | null,
   options: UseCvEditorOptions = {},
 ): UseCvEditorResult {
+  const { showError } = useToast();
   const [localData, setLocalData] = useState<CvData | null>(null);
   const [localTheme, setLocalTheme] = useState<ThemeConfig | null>(null);
   const [draftData, setDraftData] = useState<CvData | null>(null);
   const [draftTheme, setDraftTheme] = useState<ThemeConfig | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
-  const [saveError, setSaveError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<CvFormFieldErrors>({});
 
   useEffect(() => {
     if (savedData) {
@@ -62,7 +68,7 @@ export function useCvEditor(
 
     setDraftData(cloneCvData(localData));
     setDraftTheme(cloneTheme(localTheme));
-    setSaveError(null);
+    setFieldErrors({});
     setIsEditing(true);
   }, [localData, localTheme]);
 
@@ -74,7 +80,7 @@ export function useCvEditor(
 
     setDraftData(null);
     setDraftTheme(null);
-    setSaveError(null);
+    setFieldErrors({});
     setIsEditing(false);
   }, [draftData, draftTheme]);
 
@@ -83,8 +89,17 @@ export function useCvEditor(
       return;
     }
 
+    const validation = validateCvFormData(draftData);
+    if (!validation.valid) {
+      setFieldErrors(validation.errors);
+      if (validation.message) {
+        showError(validation.message);
+      }
+      return;
+    }
+
     setIsSaving(true);
-    setSaveError(null);
+    setFieldErrors({});
 
     try {
       await saveCv(cvId, draftData, draftTheme);
@@ -96,13 +111,13 @@ export function useCvEditor(
       setDraftTheme(null);
       setIsEditing(false);
     } catch (error) {
-      setSaveError(
+      showError(
         error instanceof Error ? error.message : 'Failed to save changes',
       );
     } finally {
       setIsSaving(false);
     }
-  }, [cvId, draftData, draftTheme, options]);
+  }, [cvId, draftData, draftTheme, options, showError]);
 
   const updateDraftData = useCallback(
     (updater: (current: CvData) => CvData) => {
@@ -147,7 +162,7 @@ export function useCvEditor(
     draftTheme,
     isEditing,
     isSaving,
-    saveError,
+    fieldErrors,
     startEdit,
     closeEdit,
     save,

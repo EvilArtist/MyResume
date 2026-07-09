@@ -1,14 +1,20 @@
 import { useState, useRef, type ChangeEvent } from 'react';
 import type { CvData } from '../../../types/cv';
+import type { CvFormFieldErrors } from '@/lib/validation/cvFormValidation';
 import { FormField, TextArea, TextInput } from '../FormField';
 import { uploadProfileImage } from '../../../services/uploadService';
 
 interface ProfileFormSectionProps {
   data: CvData;
   onChange: (updater: (current: CvData) => CvData) => void;
+  errors?: Pick<CvFormFieldErrors, 'fullName'>;
 }
 
-export function ProfileFormSection({ data, onChange }: ProfileFormSectionProps) {
+export function ProfileFormSection({
+  data,
+  onChange,
+  errors,
+}: ProfileFormSectionProps) {
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -40,9 +46,10 @@ export function ProfileFormSection({ data, onChange }: ProfileFormSectionProps) 
 
   return (
     <div className="space-y-4">
-      <FormField label="Full name">
+      <FormField label="Full name" error={errors?.fullName}>
         <TextInput
           value={data.fullName}
+          hasError={Boolean(errors?.fullName)}
           onChange={(event) =>
             onChange((current) => ({
               ...current,

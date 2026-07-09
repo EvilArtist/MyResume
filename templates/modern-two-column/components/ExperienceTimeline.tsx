@@ -16,7 +16,7 @@ export function ExperienceTimeline({ experience }: ExperienceTimelineProps) {
   }
 
   return (
-    <section className="bg-white px-6 py-10 lg:px-8">
+    <section className="bg-white px-6 py-10 lg:px-8 print:px-8">
       <SectionHeading
         title="Work Experience"
         icon={<FlaskConical className="h-4 w-4" />}
@@ -34,15 +34,15 @@ export function ExperienceTimeline({ experience }: ExperienceTimelineProps) {
           return (
             <article
               key={`${item.title}-${item.startYear}`}
-              className={`relative grid grid-cols-1 gap-4 py-8 md:grid-cols-[96px_24px_1fr] ${
+              className={`relative grid grid-cols-1 gap-4 py-8 md:grid-cols-[96px_24px_1fr] print:grid-cols-[96px_24px_1fr] ${
                 index < experience.length - 1 ? 'border-b border-gray-200' : ''
               }`}
             >
-              <p className="text-xs font-medium text-gray-600 md:text-right md:pt-1">
+              <p className="text-xs font-medium text-gray-600 md:text-right md:pt-1 print:text-right print:pt-1">
                 {formatYearRange(item.startYear, item.endYear)}
               </p>
 
-              <div className="relative hidden md:flex md:justify-center">
+              <div className="relative hidden md:flex md:justify-center print:flex print:justify-center">
                 <span className="absolute top-4 h-full w-px bg-gray-300" />
                 <span className="relative z-10 mt-1 h-3 w-3 rounded-full border-2 border-[var(--cv-accent)] bg-white" />
               </div>

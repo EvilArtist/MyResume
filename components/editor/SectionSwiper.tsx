@@ -15,6 +15,9 @@ export interface SwiperSection {
 interface SectionSwiperProps {
   sections: SwiperSection[];
   renderSection: (section: SwiperSection, index: number) => ReactNode;
+  activeIndex?: number;
+  onActiveIndexChange?: (index: number) => void;
+  hideHeader?: boolean;
 }
 
 function getIndexFromScroll(container: HTMLDivElement): number {
@@ -44,8 +47,25 @@ function scrollContainerToIndex(
   });
 }
 
-export function SectionSwiper({ sections, renderSection }: SectionSwiperProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+export function SectionSwiper({
+  sections,
+  renderSection,
+  activeIndex: controlledIndex,
+  onActiveIndexChange,
+  hideHeader = false,
+}: SectionSwiperProps) {
+  const [internalIndex, setInternalIndex] = useState(0);
+  const activeIndex = controlledIndex ?? internalIndex;
+
+  const setActiveIndex = useCallback(
+    (index: number) => {
+      if (controlledIndex === undefined) {
+        setInternalIndex(index);
+      }
+      onActiveIndexChange?.(index);
+    },
+    [controlledIndex, onActiveIndexChange],
+  );
   const headerRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const isProgrammaticScrollRef = useRef(false);
@@ -67,7 +87,7 @@ export function SectionSwiper({ sections, renderSection }: SectionSwiperProps) {
         }, 0);
       }
     },
-    [],
+    [setActiveIndex],
   );
 
   const goToIndex = useCallback(
@@ -77,7 +97,7 @@ export function SectionSwiper({ sections, renderSection }: SectionSwiperProps) {
       isProgrammaticScrollRef.current = true;
       setActiveIndex(nextIndex);
 
-      if (headerRef.current) {
+      if (!hideHeader && headerRef.current) {
         scrollContainerToIndex(headerRef.current, nextIndex);
       }
 
@@ -85,8 +105,28 @@ export function SectionSwiper({ sections, renderSection }: SectionSwiperProps) {
         scrollContainerToIndex(bodyRef.current, nextIndex);
       }
     },
-    [sections.length],
+    [hideHeader, sections.length, setActiveIndex],
   );
+
+  useEffect(() => {
+    if (controlledIndex === undefined) {
+      return;
+    }
+
+    isProgrammaticScrollRef.current = true;
+
+    if (!hideHeader && headerRef.current) {
+      scrollContainerToIndex(headerRef.current, controlledIndex, 'auto');
+    }
+
+    if (bodyRef.current) {
+      scrollContainerToIndex(bodyRef.current, controlledIndex, 'auto');
+    }
+
+    window.setTimeout(() => {
+      isProgrammaticScrollRef.current = false;
+    }, 0);
+  }, [controlledIndex, hideHeader]);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -126,6 +166,7 @@ export function SectionSwiper({ sections, renderSection }: SectionSwiperProps) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
+      {hideHeader ? null : (
       <div className="flex items-center border-b border-gray-200 px-2 py-3">
         <button
           type="button"
@@ -163,6 +204,7 @@ export function SectionSwiper({ sections, renderSection }: SectionSwiperProps) {
           <ChevronRight className="h-5 w-5" />
         </button>
       </div>
+      )}
 
       <div
         ref={bodyRef}

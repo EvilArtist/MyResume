@@ -1,7 +1,8 @@
 'use client';
 
-import Link from 'next/link';
-import { use } from 'react';
+import { use, useState } from 'react';
+import { Download, Pencil, Share2 } from 'lucide-react';
+import { BottomNavBar } from '@/components/navigation/BottomNavBar';
 import { EditDrawer } from '@/components/editor/EditDrawer';
 import { FloatingEditControls } from '@/components/editor/FloatingEditControls';
 import { ShareControls } from '@/components/cv/ShareControls';
@@ -16,6 +17,7 @@ interface CvEditorPageProps {
 
 export default function CvEditorPage({ params }: CvEditorPageProps) {
   const { id: cvId } = use(params);
+  const [shareOpen, setShareOpen] = useState(false);
   const { data, theme, loading, error, setData, setTheme, shareToken } =
     useCvData(cvId);
   const editor = useCvEditor(cvId, data, theme, {
@@ -46,28 +48,49 @@ export default function CvEditorPage({ params }: CvEditorPageProps) {
 
   return (
     <>
-      <div className="fixed left-4 top-4 z-40">
-        <Link
-          href="/dashboard"
-          className="rounded bg-white px-3 py-2 text-sm text-gray-700 shadow hover:bg-gray-50"
-        >
-          Back to dashboard
-        </Link>
-      </div>
-
       {renderTemplate(displayTheme.templateId, {
         data: displayData,
         theme: displayTheme,
       })}
 
-      <ShareControls cvId={cvId} initialShareToken={shareToken} />
+      <ShareControls
+        cvId={cvId}
+        initialShareToken={shareToken}
+        isOpen={shareOpen}
+        onClose={() => setShareOpen(false)}
+      />
 
       <FloatingEditControls
         isEditing={editor.isEditing}
         isSaving={editor.isSaving}
-        onEdit={editor.startEdit}
         onSave={() => void editor.save()}
         onClose={editor.closeEdit}
+      />
+
+      <BottomNavBar
+        items={[
+          {
+            id: 'edit',
+            label: 'Edit',
+            icon: <Pencil className="h-4 w-4" />,
+            active: editor.isEditing,
+            disabled: editor.isEditing,
+            onClick: editor.startEdit,
+          },
+          {
+            id: 'share',
+            label: 'Share',
+            icon: <Share2 className="h-4 w-4" />,
+            active: shareOpen,
+            onClick: () => setShareOpen((open) => !open),
+          },
+          {
+            id: 'export',
+            label: 'Export',
+            icon: <Download className="h-4 w-4" />,
+            onClick: () => window.print(),
+          },
+        ]}
       />
 
       {editor.isEditing && editor.draftData && editor.draftTheme ? (
@@ -75,7 +98,7 @@ export default function CvEditorPage({ params }: CvEditorPageProps) {
           isOpen={editor.isEditing}
           draftData={editor.draftData}
           draftTheme={editor.draftTheme}
-          saveError={editor.saveError}
+          fieldErrors={editor.fieldErrors}
           onClose={editor.closeEdit}
           onDataChange={editor.updateDraftData}
           onThemeChange={editor.updateDraftTheme}

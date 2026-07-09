@@ -8,9 +8,16 @@ import {
 interface ShareControlsProps {
   cvId: string;
   initialShareToken: string | null;
+  isOpen: boolean;
+  onClose: () => void;
 }
 
-export function ShareControls({ cvId, initialShareToken }: ShareControlsProps) {
+export function ShareControls({
+  cvId,
+  initialShareToken,
+  isOpen,
+  onClose,
+}: ShareControlsProps) {
   const [shareToken, setShareToken] = useState<string | null>(initialShareToken);
   const [shareUrl, setShareUrl] = useState<string | null>(
     initialShareToken ? `${window.location.origin}/share/${initialShareToken}` : null,
@@ -94,9 +101,29 @@ export function ShareControls({ cvId, initialShareToken }: ShareControlsProps) {
     setMessage('Link copied to clipboard');
   }
 
+  if (!isOpen) {
+    return null;
+  }
+
   return (
-    <div className="fixed bottom-24 left-4 z-40 w-80 rounded-lg bg-white p-4 shadow-lg">
-      <h3 className="mb-2 text-sm font-semibold text-gray-900">Share CV</h3>
+    <>
+      <button
+        type="button"
+        aria-label="Close share panel"
+        className="fixed inset-0 z-40 bg-black/20 print:hidden"
+        onClick={onClose}
+      />
+      <div className="fixed bottom-24 left-1/2 z-50 w-80 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg bg-white p-4 shadow-lg print:hidden">
+        <div className="mb-2 flex items-center justify-between">
+          <h3 className="text-sm font-semibold text-gray-900">Share CV</h3>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded px-2 py-1 text-xs text-gray-500 hover:bg-gray-100"
+          >
+            Close
+          </button>
+        </div>
 
       {shareUrl ? (
         <div className="space-y-2">
@@ -150,6 +177,7 @@ export function ShareControls({ cvId, initialShareToken }: ShareControlsProps) {
           Anyone with this link can view this CV.
         </p>
       ) : null}
-    </div>
+      </div>
+    </>
   );
 }

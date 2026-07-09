@@ -18,7 +18,7 @@ export function MainContent({
   const hasEducation = education.length > 0;
 
   return (
-    <div className="bg-white px-6 py-8 lg:px-8 lg:py-10">
+    <div className="bg-white px-6 py-8 lg:px-8 lg:py-10 print:px-8 print:py-10">
       {hasProfile ? (
         <section className="mb-10">
           <SectionHeading

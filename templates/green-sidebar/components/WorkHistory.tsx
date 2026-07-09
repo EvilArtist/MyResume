@@ -30,7 +30,7 @@ export function WorkHistory({ experience }: WorkHistoryProps) {
           return (
             <article
               key={`${item.title}-${item.startYear}`}
-              className="grid grid-cols-1 gap-3 md:grid-cols-[110px_1fr]"
+              className="grid grid-cols-1 gap-3 md:grid-cols-[110px_1fr] print:grid-cols-[110px_1fr]"
             >
               <p className="text-xs text-gray-500">
                 {formatYearRange(item.startYear, item.endYear)}

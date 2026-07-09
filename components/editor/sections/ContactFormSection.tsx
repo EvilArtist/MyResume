@@ -5,14 +5,20 @@ import {
   guessContactTypeFromValue,
   OPTIONAL_CONTACT_FIELD_LABELS,
 } from '../editorUtils';
+import type { CvFormFieldErrors } from '@/lib/validation/cvFormValidation';
 import { FormField, TextArea, TextInput } from '../FormField';
 
 interface ContactFormSectionProps {
   data: CvData;
   onChange: (updater: (current: CvData) => CvData) => void;
+  errors?: Pick<CvFormFieldErrors, 'phone' | 'email' | 'contactLinks'>;
 }
 
-export function ContactFormSection({ data, onChange }: ContactFormSectionProps) {
+export function ContactFormSection({
+  data,
+  onChange,
+  errors,
+}: ContactFormSectionProps) {
   return (
     <div className="space-y-4">
       <div className="space-y-3 rounded-md border border-gray-200 p-3">
@@ -20,9 +26,11 @@ export function ContactFormSection({ data, onChange }: ContactFormSectionProps) 
           Required
         </p>
 
-        <FormField label="Phone">
+        <FormField label="Phone" error={errors?.phone}>
           <TextInput
+            type="tel"
             value={data.contact.phone}
+            hasError={Boolean(errors?.phone)}
             onChange={(event) =>
               onChange((current) => ({
                 ...current,
@@ -32,9 +40,11 @@ export function ContactFormSection({ data, onChange }: ContactFormSectionProps) 
           />
         </FormField>
 
-        <FormField label="Email">
+        <FormField label="Email" error={errors?.email}>
           <TextInput
+            type="email"
             value={data.contact.email}
+            hasError={Boolean(errors?.email)}
             onChange={(event) =>
               onChange((current) => ({
                 ...current,
@@ -87,9 +97,10 @@ export function ContactFormSection({ data, onChange }: ContactFormSectionProps) 
               </button>
             </div>
 
-            <FormField label="Value">
+            <FormField label="Value" error={errors?.contactLinks?.[index]}>
               <TextInput
                 value={item.value}
+                hasError={Boolean(errors?.contactLinks?.[index])}
                 placeholder="URL, username, or phone number"
                 onChange={(event) => {
                   const value = event.target.value;
