@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react';
 
 export const glassPanelStyle: CSSProperties = {
-  backgroundColor: 'rgba(255, 255, 255, 0.45)',
-  backdropFilter: 'blur(20px) saturate(80%)',
-  WebkitBackdropFilter: 'blur(20px) saturate(80%)',
+  backgroundColor: 'rgba(255, 255, 255, 0.25)',
+  backdropFilter: 'blur(10px) saturate(80%)',
+  WebkitBackdropFilter: 'blur(10px) saturate(80%)',
 };
 
 export const glassPanelClassName =

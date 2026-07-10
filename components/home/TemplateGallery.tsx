@@ -23,7 +23,7 @@ export function TemplateGallery({
   const templates = TEMPLATE_OPTIONS.slice(0, MAX_TEMPLATES);
 
   return (
-    <section className="relative z-10 bg-gray-100 px-4 py-10 pb-32">
+    <section className="relative z-10 px-4 py-10 pb-32">
       <div className="mx-auto max-w-5xl">
         <h2 className="mb-2 text-center text-lg font-semibold text-gray-800">
           Template gallery

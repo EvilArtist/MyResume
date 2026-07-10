@@ -137,7 +137,7 @@ export function HomePageClient({
 
   return (
     <>
-      <div id="home-main-preview">
+      <div id="home-main-preview" className="[&_.cv-theme]:min-h-0">
         {renderTemplate(theme.templateId, {
           data: previewData,
           theme,

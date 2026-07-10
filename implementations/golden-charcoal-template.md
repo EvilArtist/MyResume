@@ -27,6 +27,8 @@
    - Added golden charcoal defaults in `frontend/src/data/themeConfig.ts`
    - Added template selection and header background picker support in `ThemeFormSection.tsx`
 
+5. Removed `min-height: 100vh` from `.golden-charcoal__page` so the sheet sizes to its content.
+
 ## How to test
 
 1. Start the dev server:

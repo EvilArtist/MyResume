@@ -15,6 +15,9 @@
 3. Updated [`components/home/HomePageClient.tsx`](../components/home/HomePageClient.tsx):
    - Accepts `previewData` prop from the server
    - Passes it to main preview and `TemplateGallery`
+   - Removes `min-h-screen` from `.cv-theme` on the home main preview via `[&_.cv-theme]:min-h-0`
+4. Updated [`components/home/TemplateGallery.tsx`](../components/home/TemplateGallery.tsx):
+   - Removed `bg-gray-100` from the gallery section background
 
 ## How to Test
 

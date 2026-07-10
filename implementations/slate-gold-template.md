@@ -15,6 +15,7 @@
 4. Added `slateGoldThemeDefaults` in `data/themeConfig.ts` and wired template selection in `components/profile/themeUtils.ts`.
 5. Enabled header background color picker for this template in theme settings UI.
 6. Mobile header layout uses a two-row grid: row 1 has image and name/title side by side; row 2 has the introduction full width.
+7. Removed `min-height: 100vh` from `.slate-gold__page` so the sheet sizes to its content.
 
 ## How to test
 

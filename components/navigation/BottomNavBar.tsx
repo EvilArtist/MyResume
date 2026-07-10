@@ -42,7 +42,7 @@ export function BottomNavBar({
           item.disabled
             ? 'cursor-not-allowed opacity-50'
             : 'cursor-pointer hover:bg-white/30',
-          item.active ? 'text-gray-900' : 'text-gray-600',
+          'text-[#000000]',
           index > 0 ? 'border-l border-white/30' : '',
         ]
           .filter(Boolean)

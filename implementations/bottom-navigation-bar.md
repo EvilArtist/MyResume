@@ -9,6 +9,7 @@
    - Frosted glass styling: `rgba(255, 255, 255, 0.45)` background with `backdrop-filter: blur(20px) saturate(80%)`
    - Fixed at bottom center, hidden on print
    - Supports link items (`href`) and action items (`onClick`)
+   - Nav item text color set to `#000000`
 
 2. **Guest home page** ([`app/page.tsx`](../app/page.tsx))
    - Replaced top-right Login / Get started links with bottom nav

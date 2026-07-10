@@ -3,6 +3,7 @@ import {
   defaultTheme,
   goldenCharcoalThemeDefaults,
   greenSidebarThemeDefaults,
+  modernTwoColumnThemeDefaults,
   peachSidebarThemeDefaults,
   slateGoldThemeDefaults,
   yellowSidebarThemeDefaults,
@@ -56,9 +57,5 @@ export function applyTemplateDefaults(
     return slateGoldThemeDefaults;
   }
 
-  return {
-    sidebarBackground: '#e5e5e5',
-    accentColor: '#2b2b2b',
-    headerBackground: '#f5b792',
-  };
+  return modernTwoColumnThemeDefaults;
 }
