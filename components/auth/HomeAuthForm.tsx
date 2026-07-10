@@ -7,6 +7,7 @@ import { HoneypotField, useHoneypotField } from '@/components/auth/HoneypotField
 import {
   glassAuthButtonClassName,
   glassAuthFormClassName,
+  glassAuthInputClassName,
   glassPanelStyle,
 } from '@/components/navigation/glassPanelStyles';
 import { ApiError } from '@/services/apiClient';
@@ -131,7 +132,7 @@ export function HomeAuthForm({
               type="text"
               value={name}
               onChange={(event) => setName(event.target.value)}
-              className="w-full rounded-[20px] border border-white/50 bg-white/60 px-4 py-2.5 text-sm text-gray-900 outline-none focus:border-white/80"
+              className={glassAuthInputClassName}
             />
           </div>
         ) : null}
@@ -149,7 +150,7 @@ export function HomeAuthForm({
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="w-full rounded-[20px] border border-white/50 bg-white/60 px-4 py-2.5 text-sm text-gray-900 outline-none focus:border-white/80"
+            className={glassAuthInputClassName}
           />
         </div>
 
@@ -169,7 +170,7 @@ export function HomeAuthForm({
             minLength={mode === 'register' ? 8 : undefined}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className="w-full rounded-[20px] border border-white/50 bg-white/60 px-4 py-2.5 text-sm text-gray-900 outline-none focus:border-white/80"
+            className={glassAuthInputClassName}
           />
         </div>
 

@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { FileText, LogOut, Settings } from 'lucide-react';
 import { HomeAuthForm, type HomeAuthMode } from '@/components/auth/HomeAuthForm';
+import { HomeAccountPanel } from '@/components/auth/HomeAccountPanel';
 import { BottomNavBar } from '@/components/navigation/BottomNavBar';
+import { getMainNavItems } from '@/components/navigation/mainNavItems';
 import { useAuth } from '@/contexts/AuthContext';
 import { TemplateGallery } from '@/components/home/TemplateGallery';
 import { applyTemplateDefaults } from '@/components/profile/themeUtils';
@@ -25,12 +26,14 @@ export function HomePageClient({
 }: {
   previewData: CvData;
 }) {
-  const { user, loading: authLoading, logout } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [authPanel, setAuthPanel] = useState<HomeAuthMode | null>(null);
+  const [accountPanelOpen, setAccountPanelOpen] = useState(false);
   const [formClosing, setFormClosing] = useState(false);
+  const [accountClosing, setAccountClosing] = useState(false);
   const [navAnim, setNavAnim] = useState<'in' | 'out' | null>(null);
   const [closeFinished, setCloseFinished] = useState(false);
   const [theme, setTheme] = useState<ThemeConfig>(defaultTheme);
@@ -109,6 +112,38 @@ export function HomePageClient({
     beginCloseAuthPanel();
   }
 
+  function openAccountPanel() {
+    if (accountClosing) {
+      return;
+    }
+
+    setCloseFinished(false);
+    setAccountClosing(false);
+    setNavAnim('out');
+    setAccountPanelOpen(true);
+  }
+
+  function beginCloseAccountPanel() {
+    if (!accountPanelOpen || accountClosing) {
+      return;
+    }
+
+    setCloseFinished(false);
+    setAccountClosing(true);
+    setNavAnim('in');
+  }
+
+  function finishCloseAccountPanel() {
+    if (closeFinished) {
+      return;
+    }
+
+    setCloseFinished(true);
+    setAccountPanelOpen(false);
+    setAccountClosing(false);
+    setNavAnim(null);
+  }
+
   function handleNavAnimationEnd() {
     if (navAnim === 'out') {
       setNavAnim(null);
@@ -126,7 +161,9 @@ export function HomePageClient({
 
   const showBottomNav =
     !authLoading &&
-    (user !== null || authPanel === null || formClosing || navAnim === 'out');
+    (user
+      ? !accountPanelOpen || accountClosing || navAnim === 'out'
+      : authPanel === null || formClosing || navAnim === 'out');
 
   const bottomNavAnimClass =
     navAnim === 'out'
@@ -150,11 +187,6 @@ export function HomePageClient({
         onSelect={handleTemplateSelect}
       />
 
-      {user ? (
-        <div className="fixed right-4 top-4 z-30 rounded-full border border-white/40 bg-white/70 px-4 py-2 text-xs text-gray-700 shadow backdrop-blur-md">
-          Signed in as {user.email}
-        </div>
-      ) : null}
 
       {authPanel ? (
         <HomeAuthForm
@@ -164,6 +196,14 @@ export function HomePageClient({
           onSwitchMode={switchAuthMode}
           onSuccess={handleAuthSuccess}
           onClosed={finishCloseAuthPanel}
+        />
+      ) : null}
+
+      {accountPanelOpen ? (
+        <HomeAccountPanel
+          isClosing={accountClosing}
+          onClose={beginCloseAccountPanel}
+          onClosed={finishCloseAccountPanel}
         />
       ) : null}
 
@@ -177,29 +217,7 @@ export function HomePageClient({
               authLoading
                 ? []
                 : user
-                  ? [
-                      {
-                        id: 'resumes',
-                        label: 'Resumes',
-                        icon: <FileText className="h-4 w-4" />,
-                        href: '/resumes',
-                        active: pathname.startsWith('/resumes'),
-                      },
-                      {
-                        id: 'account',
-                        label: 'Account',
-                        icon: <Settings className="h-4 w-4" />,
-                        href: '/account',
-                      },
-                      {
-                        id: 'logout',
-                        label: 'Logout',
-                        icon: <LogOut className="h-4 w-4" />,
-                        onClick: () => {
-                          void logout().then(() => router.push('/'));
-                        },
-                      },
-                    ]
+                  ? getMainNavItems(pathname, openAccountPanel)
                   : [
                       {
                         id: 'login',

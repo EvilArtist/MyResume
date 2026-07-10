@@ -1,30 +1,18 @@
 import type { TemplateId, ThemeConfig } from '@/types/cv';
-import {
-  defaultTheme,
-  goldenCharcoalThemeDefaults,
-  greenSidebarThemeDefaults,
-  modernTwoColumnThemeDefaults,
-  peachSidebarThemeDefaults,
-  slateGoldThemeDefaults,
-  yellowSidebarThemeDefaults,
-} from '@/data/themeConfig';
+import { defaultTheme } from '@/data/themeConfig';
+import { templateRegister } from '@/data/templateRegister';
 
-export const TEMPLATE_OPTIONS: {
-  id: TemplateId;
-  label: string;
-  navLabel: string;
-}[] = [
-  { id: 'modern-two-column', label: 'Modern two column', navLabel: 'Modern' },
-  { id: 'peach-sidebar', label: 'Peach sidebar', navLabel: 'Peach' },
-  { id: 'yellow-sidebar', label: 'Yellow sidebar', navLabel: 'Yellow' },
-  { id: 'green-sidebar', label: 'Green sidebar', navLabel: 'Green' },
-  {
-    id: 'golden-charcoal',
-    label: 'Golden charcoal',
-    navLabel: 'Golden',
-  },
-  { id: 'slate-gold', label: 'Slate gold', navLabel: 'Slate' },
-];
+export const TEMPLATE_OPTIONS = templateRegister
+  .getAll()
+  .filter(
+    (template): template is typeof template & { meta: NonNullable<typeof template.meta> } =>
+      template.meta !== undefined,
+  )
+  .map((template) => ({
+    id: template.name as TemplateId,
+    label: template.meta.label,
+    navLabel: template.meta.navLabel,
+  }));
 
 export function buildThemeForTemplate(templateId: TemplateId): ThemeConfig {
   return {
@@ -37,25 +25,6 @@ export function buildThemeForTemplate(templateId: TemplateId): ThemeConfig {
 export function applyTemplateDefaults(
   templateId: TemplateId,
 ): Partial<ThemeConfig> {
-  if (templateId === 'peach-sidebar') {
-    return peachSidebarThemeDefaults;
-  }
-
-  if (templateId === 'yellow-sidebar') {
-    return yellowSidebarThemeDefaults;
-  }
-
-  if (templateId === 'green-sidebar') {
-    return greenSidebarThemeDefaults;
-  }
-
-  if (templateId === 'golden-charcoal') {
-    return goldenCharcoalThemeDefaults;
-  }
-
-  if (templateId === 'slate-gold') {
-    return slateGoldThemeDefaults;
-  }
-
-  return modernTwoColumnThemeDefaults;
+  const meta = templateRegister.getMeta(templateId);
+  return meta?.defaults ?? templateRegister.getMeta('modern-two-column')?.defaults ?? {};
 }

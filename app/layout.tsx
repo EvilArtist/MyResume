@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Roboto } from 'next/font/google';
 import { AuthProvider } from '@/contexts/AuthContext';
+import { ExposeRegistries } from '@/components/ExposeRegistries';
 import { ToastProvider } from '@/components/toast/ToastProvider';
 import './globals.css';
 
@@ -23,6 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={roboto.className}>
+        <ExposeRegistries />
         <AuthProvider>
           <ToastProvider>{children}</ToastProvider>
         </AuthProvider>

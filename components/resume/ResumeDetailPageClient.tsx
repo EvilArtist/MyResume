@@ -9,7 +9,6 @@ import {
   Pencil,
   Save,
   Share2,
-  ChevronLeft,
 } from 'lucide-react';
 import { BottomNavBar, type BottomNavItem } from '@/components/navigation/BottomNavBar';
 import { ShareControls } from '@/components/cv/ShareControls';
@@ -211,17 +210,23 @@ export function ResumeDetailPageClient({
       </div>
 
       <div className="flex h-screen flex-col bg-gray-100 print:hidden">
-        <header className="z-[1] flex shrink-0 items-center gap-2 border-b border-gray-200 bg-white px-4 py-3">
-          <Link
-            href="/resumes"
-            aria-label="Back to resumes"
-            className="rounded p-1 text-gray-700 transition hover:bg-gray-100"
+        <header className="z-[1] flex shrink-0 items-center border-b border-gray-200 bg-white px-4 py-3">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex min-w-0 flex-1 items-center gap-1.5 text-sm text-gray-600"
           >
-            <ChevronLeft className="h-6 w-6" />
-          </Link>
-          <h1 className="min-w-0 flex-1 truncate text-lg font-semibold text-gray-900">
-            {resumeName || (isNewResume ? 'New Resume' : 'Resume')}
-          </h1>
+            <Link href="/" className="shrink-0 hover:text-gray-900">
+              🏠 Home
+            </Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/resumes" className="shrink-0 hover:text-gray-900">
+              My Resumes
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span className="min-w-0 truncate font-semibold text-gray-900">
+              {resumeName || (isNewResume ? 'New Resume' : 'Resume')}
+            </span>
+          </nav>
         </header>
 
         <div className="flex min-h-0 flex-1">

@@ -1,4 +1,6 @@
 import type { PageBackground, PatternName, ThemeConfig } from '@/types/cv';
+import { backgroundPatternRegister } from '@/data/backgroundPatternRegister';
+import '@/data/registerTemplates';
 import { ColorInput, FormField, SelectInput, TextInput } from '@/components/editor/FormField';
 
 interface ProfileThemeSettingsGridProps {
@@ -22,13 +24,7 @@ export function ProfileThemeSettingsGrid({
   onChange,
 }: ProfileThemeSettingsGridProps) {
   const pageBackground = theme.pageBackground;
-
-  const showHeaderBackground =
-    theme.templateId === 'peach-sidebar' ||
-    theme.templateId === 'yellow-sidebar' ||
-    theme.templateId === 'green-sidebar' ||
-    theme.templateId === 'golden-charcoal' ||
-    theme.templateId === 'slate-gold';
+  const backgroundPatterns = backgroundPatternRegister.getAll();
 
   return (
     <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]">
@@ -56,19 +52,17 @@ export function ProfileThemeSettingsGrid({
         />
       </FormField>
 
-      {showHeaderBackground ? (
-        <FormField label="Header background" layout="inline">
-          <ColorInput
-            value={theme.headerBackground}
-            onChange={(event) =>
-              onChange((current) => ({
-                ...current,
-                headerBackground: event.target.value,
-              }))
-            }
-          />
-        </FormField>
-      ) : null}
+      <FormField label="Header background" layout="inline">
+        <ColorInput
+          value={theme.headerBackground}
+          onChange={(event) =>
+            onChange((current) => ({
+              ...current,
+              headerBackground: event.target.value,
+            }))
+          }
+        />
+      </FormField>
 
       <FormField label="Page background type">
         <SelectInput
@@ -102,15 +96,11 @@ export function ProfileThemeSettingsGrid({
               }))
             }
           >
-            <option value="light-gray-diagonal">Light gray diagonal</option>
-            <option value="brown-eggs">Brown eggs</option>
-            <option value="deep-ocean-glow">Deep ocean glow</option>
-            <option value="wood-001">Wood - Light birch</option>
-            <option value="wood-002">Wood - Dark walnut</option>
-            <option value="wood-003">Wood - Natural maple</option>
-            <option value="wood-004">Wood - Medium oak</option>
-            <option value="wood-005">Wood - Cherry red</option>
-            <option value="wood-006">Wood - Ebony dark</option>
+            {backgroundPatterns.map((pattern) => (
+              <option key={pattern.name} value={pattern.name}>
+                {pattern.label}
+              </option>
+            ))}
           </SelectInput>
         </FormField>
       ) : null}

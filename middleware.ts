@@ -3,7 +3,7 @@ import type { NextRequest } from 'next/server';
 import { verifyAccessToken } from '@/lib/auth/jwt';
 import { AUTH_COOKIE_NAME } from '@/lib/auth/session';
 
-const protectedPaths = ['/account', '/cv', '/resumes'];
+const protectedPaths = ['/cv', '/resumes'];
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -14,6 +14,10 @@ export async function middleware(request: NextRequest) {
 
   if (pathname === '/register') {
     return NextResponse.redirect(new URL('/?auth=register', request.url));
+  }
+
+  if (pathname === '/account' || pathname.startsWith('/account/')) {
+    return NextResponse.redirect(new URL('/', request.url));
   }
 
   if (pathname === '/dashboard' || pathname.startsWith('/dashboard/')) {
@@ -61,7 +65,6 @@ export const config = {
     '/login',
     '/register',
     '/dashboard/:path*',
-    '/account/:path*',
     '/cv/:path*',
     '/profiles/:path*',
     '/resumes/:path*',
