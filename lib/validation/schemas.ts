@@ -1,12 +1,5 @@
 import { z } from 'zod';
-import '@/data/registerTemplates';
-import { templateRegister } from '@/data/templateRegister';
 import { isValidEmail, isValidPhoneNumber } from '@/lib/validation/cvFormValidation';
-
-const templateIds = templateRegister.getAll().map((template) => template.name) as [
-  string,
-  ...string[],
-];
 
 export const phoneSchema = z
   .string()
@@ -84,7 +77,8 @@ export const themeConfigSchema = z.object({
   sidebarBackground: z.string(),
   accentColor: z.string(),
   headerBackground: z.string(),
-  templateId: z.enum(templateIds),
+  templateId: z.string().min(1),
+  customTemplateUrl: z.string().optional(),
 });
 
 export const registerSchema = z.object({

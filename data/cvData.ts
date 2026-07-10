@@ -33,7 +33,7 @@ export const cvData: CvData = {
   jobTitle: 'Build your professional CV.',
   profileImage: DEMO_PROFILE_IMAGES[0],
   profile:
-    'Introduce My Resume — a modern CV builder that helps you create, customize, and share a professional resume in minutes. Pick a template, edit your content, and publish a shareable link recruiters can open instantly.',
+    'Introduce My Resume — a modern CV builder that helps you create, customize, and share a professional resume in minutes. Pick a built-in or third-party template, edit your content, and publish a shareable link recruiters can open instantly.',
   contact: {
     phone: '',
     email: 'hello@myresume.app',
@@ -46,10 +46,11 @@ export const cvData: CvData = {
   education: [],
   skills: [
     { name: 'Professional CV', level: 5 },
+    { name: 'Custom Templates', level: 5 },
+    { name: 'Template SDK', level: 5 },
     { name: 'Sharing', level: 4 },
     { name: 'Customize', level: 4 },
     { name: 'Template Design', level: 5 },
-    { name: 'ATS-Friendly Layout', level: 4 },
     { name: 'Real-time Preview', level: 5 },
     { name: 'Print Ready', level: 4 },
     { name: 'Recruiter-Ready Formatting', level: 5 },
@@ -59,6 +60,21 @@ export const cvData: CvData = {
     {
       startYear: 2026,
       endYear: null,
+      title: 'Template SDK & Custom Templates',
+      company: 'V1.0.1',
+      location: 'My Resume',
+      summary:
+        'Extended My Resume with a Template SDK so third-party developers can build and host custom CV templates as JavaScript bundles that register at runtime.',
+      highlights: [
+        'Added Template SDK with example bundle, source maps, and local dev server for template authors.',
+        'Enabled custom template URL loading from the resume Template Config tab.',
+        'Fixed share links and editor preview to render a built-in fallback first, then apply custom templates on the client.',
+        'Exposed window.templateRegister and window.React for third-party template bundles.',
+      ],
+    },
+    {
+      startYear: 2026,
+      endYear: 2026,
       title: 'First Release',
       company: 'V1.0.0',
       location: 'My Resume',

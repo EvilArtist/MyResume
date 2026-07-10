@@ -34,7 +34,7 @@ import {
   validateCvFormData,
   type CvFormFieldErrors,
 } from '@/lib/validation/cvFormValidation';
-import { renderTemplate } from '@/templates';
+import { CvTemplateView } from '@/components/cv/CvTemplateView';
 import type { CvData, ThemeConfig } from '@/types/cv';
 
 interface ResumeDetailPageClientProps {
@@ -203,10 +203,7 @@ export function ResumeDetailPageClient({
   return (
     <>
       <div className="hidden print:block">
-        {renderTemplate(draftTheme.templateId, {
-          data: draftData,
-          theme: draftTheme,
-        })}
+        <CvTemplateView data={draftData} theme={draftTheme} />
       </div>
 
       <div className="flex h-screen flex-col bg-gray-100 print:hidden">
@@ -241,10 +238,7 @@ export function ResumeDetailPageClient({
             <div className="flex h-full items-start justify-center p-4">
               {isPreviewMode ? (
                 <div className="mx-auto max-w-4xl">
-                  {renderTemplate(draftTheme.templateId, {
-                    data: draftData,
-                    theme: draftTheme,
-                  })}
+                  <CvTemplateView data={draftData} theme={draftTheme} />
                 </div>
               ) : (
                 <ScaledCvPreview

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { CvData, ThemeConfig } from '@/types/cv';
-import { renderTemplate } from '@/templates';
+import { CvTemplateView } from '@/components/cv/CvTemplateView';
 
 const DEFAULT_CONTAINER_FILL = 0.42;
 const CV_NATURAL_WIDTH_PX = 1024;
@@ -64,7 +64,7 @@ export function ScaledCvPreview({
           width: scale > 0 ? `${100 / scale}%` : '100%',
         }}
       >
-        {renderTemplate(theme.templateId, { data, theme })}
+        <CvTemplateView data={data} theme={theme} />
       </div>
     </div>
   );

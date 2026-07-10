@@ -73,18 +73,21 @@ export type PageBackground =
   | { type: 'image'; imageSrc: string }
   | { type: 'pattern'; pattern: PatternName };
 
+export type BuiltinTemplateId =
+  | 'modern-two-column'
+  | 'peach-sidebar'
+  | 'yellow-sidebar'
+  | 'green-sidebar'
+  | 'golden-charcoal'
+  | 'slate-gold';
+
 export interface ThemeConfig {
   pageBackground: PageBackground;
   sidebarBackground: string;
   accentColor: string;
   headerBackground: string;
-  templateId:
-    | 'modern-two-column'
-    | 'peach-sidebar'
-    | 'yellow-sidebar'
-    | 'green-sidebar'
-    | 'golden-charcoal'
-    | 'slate-gold';
+  templateId: BuiltinTemplateId | (string & {});
+  customTemplateUrl?: string;
 }
 
 export type TemplateId = ThemeConfig['templateId'];

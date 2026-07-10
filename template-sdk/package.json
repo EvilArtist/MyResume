@@ -1,0 +1,20 @@
+{
+  "name": "@cv/template-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SDK for building third-party CV templates that register with the host app",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "build:watch": "node esbuild.config.mjs --watch",
+    "dev": "node dev-server.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.12",
+    "esbuild": "^0.25.2",
+    "react": "^19.0.0",
+    "typescript": "^5.8.3"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

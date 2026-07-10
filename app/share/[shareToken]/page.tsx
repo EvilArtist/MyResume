@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SharedCvBottomNav } from '@/components/cv/SharedCvBottomNav';
+import { SharedCvView } from '@/components/cv/SharedCvView';
 import { getSharedCv } from '@/lib/services/public.service';
+import { getSharedCvServerTheme } from '@/lib/sharedCvTemplate';
 import { renderTemplate } from '@/templates';
 import type { CvData, ThemeConfig } from '@/types/cv';
 
@@ -36,18 +38,27 @@ export async function generateMetadata({
 export default async function PublicCvPage({ params }: PublicCvPageProps) {
   const { shareToken } = await params;
 
+  let result;
   try {
-    const result = await getSharedCv(shareToken);
-    const data = result.cvData as unknown as CvData;
-    const theme = result.themeConfig as unknown as ThemeConfig;
-
-    return (
-      <>
-        {renderTemplate(theme.templateId, { data, theme })}
-        <SharedCvBottomNav />
-      </>
-    );
+    result = await getSharedCv(shareToken);
   } catch {
     notFound();
   }
+
+  const data = result.cvData as unknown as CvData;
+  const theme = result.themeConfig as unknown as ThemeConfig;
+  const serverTheme = getSharedCvServerTheme(theme);
+  const serverRenderedCv = renderTemplate(serverTheme.templateId, {
+    data,
+    theme: serverTheme,
+  });
+
+  return (
+    <>
+      <SharedCvView data={data} theme={theme}>
+        {serverRenderedCv}
+      </SharedCvView>
+      <SharedCvBottomNav />
+    </>
+  );
 }

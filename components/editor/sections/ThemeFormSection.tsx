@@ -1,11 +1,17 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
 import type { PageBackground, PatternName, TemplateId, ThemeConfig } from '../../../types/cv';
 import { backgroundPatternRegister } from '@/data/backgroundPatternRegister';
 import '@/data/registerTemplates';
 import { ColorInput, FormField, SelectInput, TextInput } from '../FormField';
 import {
   applyTemplateDefaults,
-  TEMPLATE_OPTIONS,
+  getTemplateOptions,
+  type TemplateOption,
 } from '@/components/profile/themeUtils';
+import { loadCustomTemplateBundle } from '@/lib/loadCustomTemplateBundle';
+import { useToast } from '@/components/toast/ToastProvider';
 
 interface ThemeFormSectionProps {
   theme: ThemeConfig;
@@ -24,8 +30,63 @@ function createPageBackground(type: PageBackground['type']): PageBackground {
 }
 
 export function ThemeFormSection({ theme, onChange }: ThemeFormSectionProps) {
+  const { showError, showSuccess } = useToast();
   const pageBackground = theme.pageBackground;
   const backgroundPatterns = backgroundPatternRegister.getAll();
+  const [templateOptions, setTemplateOptions] = useState<TemplateOption[]>(() =>
+    getTemplateOptions(),
+  );
+  const [loadingCustomTemplate, setLoadingCustomTemplate] = useState(false);
+  const [customTemplateUrlInput, setCustomTemplateUrlInput] = useState(
+    theme.customTemplateUrl ?? '',
+  );
+
+  const refreshTemplateOptions = useCallback(() => {
+    setTemplateOptions(getTemplateOptions());
+  }, []);
+
+  useEffect(() => {
+    setCustomTemplateUrlInput(theme.customTemplateUrl ?? '');
+  }, [theme.customTemplateUrl]);
+
+  useEffect(() => {
+    const url = theme.customTemplateUrl?.trim();
+    if (!url) {
+      return;
+    }
+
+    void loadCustomTemplateBundle(url)
+      .then(() => refreshTemplateOptions())
+      .catch(() => {
+        // ResumeDetailPageClient surfaces load errors when opening saved resumes.
+      });
+  }, [theme.customTemplateUrl, refreshTemplateOptions]);
+
+  async function handleLoadCustomTemplate() {
+    const url = customTemplateUrlInput.trim();
+    if (!url) {
+      showError('Enter a custom template bundle URL.');
+      return;
+    }
+
+    setLoadingCustomTemplate(true);
+
+    try {
+      await loadCustomTemplateBundle(url);
+      refreshTemplateOptions();
+      onChange((current) => ({
+        ...current,
+        customTemplateUrl: url,
+      }));
+      showSuccess('Custom template loaded.');
+    } catch (error) {
+      showError(
+        error instanceof Error ? error.message : 'Failed to load custom template bundle.',
+      );
+    } finally {
+      setLoadingCustomTemplate(false);
+    }
+  }
 
   return (
     <div className="space-y-4">
@@ -40,12 +101,30 @@ export function ThemeFormSection({ theme, onChange }: ThemeFormSectionProps) {
             }))
           }
         >
-          {TEMPLATE_OPTIONS.map((template) => (
+          {templateOptions.map((template) => (
             <option key={template.id} value={template.id}>
               {template.label}
             </option>
           ))}
         </SelectInput>
+      </FormField>
+
+      <FormField label="Custom template URL">
+        <div className="flex gap-2">
+          <TextInput
+            value={customTemplateUrlInput}
+            placeholder="https://example.com/my-template.js"
+            onChange={(event) => setCustomTemplateUrlInput(event.target.value)}
+          />
+          <button
+            type="button"
+            disabled={loadingCustomTemplate}
+            onClick={() => void handleLoadCustomTemplate()}
+            className="shrink-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {loadingCustomTemplate ? 'Loading...' : 'Load template'}
+          </button>
+        </div>
       </FormField>
 
       <FormField label="Accent color">

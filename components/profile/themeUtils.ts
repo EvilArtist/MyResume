@@ -2,17 +2,27 @@ import type { TemplateId, ThemeConfig } from '@/types/cv';
 import { defaultTheme } from '@/data/themeConfig';
 import { templateRegister } from '@/data/templateRegister';
 
-export const TEMPLATE_OPTIONS = templateRegister
-  .getAll()
-  .filter(
-    (template): template is typeof template & { meta: NonNullable<typeof template.meta> } =>
-      template.meta !== undefined,
-  )
-  .map((template) => ({
-    id: template.name as TemplateId,
-    label: template.meta.label,
-    navLabel: template.meta.navLabel,
-  }));
+export interface TemplateOption {
+  id: TemplateId;
+  label: string;
+  navLabel: string;
+}
+
+export function getTemplateOptions(): TemplateOption[] {
+  return templateRegister
+    .getAll()
+    .filter(
+      (template): template is typeof template & { meta: NonNullable<typeof template.meta> } =>
+        template.meta !== undefined,
+    )
+    .map((template) => ({
+      id: template.name as TemplateId,
+      label: template.meta.label,
+      navLabel: template.meta.navLabel,
+    }));
+}
+
+export const TEMPLATE_OPTIONS = getTemplateOptions();
 
 export function buildThemeForTemplate(templateId: TemplateId): ThemeConfig {
   return {
