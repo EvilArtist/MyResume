@@ -31,3 +31,5 @@ export const yellowSidebarThemeDefaults = getTemplateThemeDefaults('yellow-sideb
 export const greenSidebarThemeDefaults = getTemplateThemeDefaults('green-sidebar');
 export const goldenCharcoalThemeDefaults = getTemplateThemeDefaults('golden-charcoal');
 export const slateGoldThemeDefaults = getTemplateThemeDefaults('slate-gold');
+export const classicSingleColumnThemeDefaults = getTemplateThemeDefaults('classic-single-column');
+export const deckerThemeDefaults = getTemplateThemeDefaults('decker');

@@ -124,7 +124,11 @@ export function EditDrawer({
                 );
               case 'theme':
                 return (
-                  <ThemeFormSection theme={draftTheme} onChange={onThemeChange} />
+                  <ThemeFormSection
+                    theme={draftTheme}
+                    previewData={draftData}
+                    onChange={onThemeChange}
+                  />
                 );
               default:
                 return null;

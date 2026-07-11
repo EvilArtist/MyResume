@@ -1,11 +1,13 @@
 import type { TemplateId, ThemeConfig } from '@/types/cv';
 import { defaultTheme } from '@/data/themeConfig';
 import { templateRegister } from '@/data/templateRegister';
+import type { TemplateTag } from '@/data/templateTags';
 
 export interface TemplateOption {
   id: TemplateId;
   label: string;
   navLabel: string;
+  tags: TemplateTag[];
 }
 
 export function getTemplateOptions(): TemplateOption[] {
@@ -19,6 +21,7 @@ export function getTemplateOptions(): TemplateOption[] {
       id: template.name as TemplateId,
       label: template.meta.label,
       navLabel: template.meta.navLabel,
+      tags: template.meta.tags,
     }));
 }
 

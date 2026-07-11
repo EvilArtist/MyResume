@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { createRegistry } from '@/lib/createRegistry';
+import type { TemplateTag } from '@/data/templateTags';
 import type { ThemeConfig } from '@/types/cv';
 
 export type TemplateComponent = ComponentType<{
@@ -15,6 +16,7 @@ export type TemplateThemeDefaults = Pick<
 export interface TemplateMeta {
   label: string;
   navLabel: string;
+  tags: TemplateTag[];
   defaults: TemplateThemeDefaults;
 }
 

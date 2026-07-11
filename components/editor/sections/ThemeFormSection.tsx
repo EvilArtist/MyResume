@@ -1,10 +1,11 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import type { PageBackground, PatternName, TemplateId, ThemeConfig } from '../../../types/cv';
+import type { CvData, PageBackground, PatternName, TemplateId, ThemeConfig } from '../../../types/cv';
 import { backgroundPatternRegister } from '@/data/backgroundPatternRegister';
 import '@/data/registerTemplates';
 import { ColorInput, FormField, SelectInput, TextInput } from '../FormField';
+import { TemplatePickerModal } from '@/components/cv/TemplatePickerModal';
 import {
   applyTemplateDefaults,
   getTemplateOptions,
@@ -15,6 +16,7 @@ import { useToast } from '@/components/toast/ToastProvider';
 
 interface ThemeFormSectionProps {
   theme: ThemeConfig;
+  previewData: CvData;
   onChange: (updater: (current: ThemeConfig) => ThemeConfig) => void;
 }
 
@@ -29,13 +31,14 @@ function createPageBackground(type: PageBackground['type']): PageBackground {
   }
 }
 
-export function ThemeFormSection({ theme, onChange }: ThemeFormSectionProps) {
+export function ThemeFormSection({ theme, previewData, onChange }: ThemeFormSectionProps) {
   const { showError, showSuccess } = useToast();
   const pageBackground = theme.pageBackground;
   const backgroundPatterns = backgroundPatternRegister.getAll();
   const [templateOptions, setTemplateOptions] = useState<TemplateOption[]>(() =>
     getTemplateOptions(),
   );
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [loadingCustomTemplate, setLoadingCustomTemplate] = useState(false);
   const [customTemplateUrlInput, setCustomTemplateUrlInput] = useState(
     theme.customTemplateUrl ?? '',
@@ -88,26 +91,39 @@ export function ThemeFormSection({ theme, onChange }: ThemeFormSectionProps) {
     }
   }
 
+  const selectedTemplateLabel =
+    templateOptions.find((template) => template.id === theme.templateId)?.label ??
+    theme.templateId;
+
+  function handleApplyTemplate(templateId: TemplateId) {
+    onChange((current) => ({
+      ...current,
+      templateId,
+      ...applyTemplateDefaults(templateId),
+    }));
+    setPickerOpen(false);
+  }
+
   return (
     <div className="space-y-4">
       <FormField label="Template">
-        <SelectInput
-          value={theme.templateId}
-          onChange={(event) =>
-            onChange((current) => ({
-              ...current,
-              templateId: event.target.value as TemplateId,
-              ...applyTemplateDefaults(event.target.value as TemplateId),
-            }))
-          }
+        <button
+          type="button"
+          onClick={() => setPickerOpen(true)}
+          className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-left text-sm text-gray-900 hover:bg-gray-50"
         >
-          {templateOptions.map((template) => (
-            <option key={template.id} value={template.id}>
-              {template.label}
-            </option>
-          ))}
-        </SelectInput>
+          {selectedTemplateLabel}
+        </button>
       </FormField>
+
+      <TemplatePickerModal
+        isOpen={pickerOpen}
+        data={previewData}
+        templates={templateOptions}
+        currentTemplateId={theme.templateId}
+        onClose={() => setPickerOpen(false)}
+        onApply={handleApplyTemplate}
+      />
 
       <FormField label="Custom template URL">
         <div className="flex gap-2">

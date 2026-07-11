@@ -99,6 +99,7 @@ export type TemplateThemeDefaults = Pick<
 export interface TemplateMeta {
   label: string;
   navLabel: string;
+  tags: string[];
   defaults: TemplateThemeDefaults;
 }
 

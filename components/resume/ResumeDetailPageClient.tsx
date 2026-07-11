@@ -382,6 +382,7 @@ export function ResumeDetailPageClient({
                       return (
                         <ThemeFormSection
                           theme={draftTheme}
+                          previewData={draftData}
                           onChange={(updater) =>
                             setDraftTheme((current) =>
                               current ? updater(current) : current,

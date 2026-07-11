@@ -79,7 +79,9 @@ export type BuiltinTemplateId =
   | 'yellow-sidebar'
   | 'green-sidebar'
   | 'golden-charcoal'
-  | 'slate-gold';
+  | 'slate-gold'
+  | 'classic-single-column'
+  | 'decker';
 
 export interface ThemeConfig {
   pageBackground: PageBackground;

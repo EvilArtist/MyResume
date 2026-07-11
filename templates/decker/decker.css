@@ -1,0 +1,222 @@
+.decker {
+  --deck-accent: #e04e1b;
+  --deck-divider: #e04e1b;
+  --deck-header-bg: #ffffff;
+  --deck-text: #1a1a1a;
+  --deck-text-muted: #666666;
+}
+
+.decker__page {
+  position: relative;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.decker__sheet {
+  position: relative;
+  margin: 0 auto;
+  max-width: 52rem;
+  background: #fff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+  padding: 2.5rem 2.75rem 2rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--deck-text);
+}
+
+/* Header */
+.decker__header {
+  margin-bottom: 1.5rem;
+}
+
+.decker__name {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--deck-text);
+}
+
+.decker__name-divider {
+  margin-top: 0.625rem;
+  height: 2px;
+  background: var(--deck-divider);
+}
+
+.decker__contact-line,
+.decker__contact-links {
+  margin: 0.75rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--deck-text);
+}
+
+.decker__contact-item {
+  display: inline;
+}
+
+.decker__contact-bullet {
+  margin: 0 0.5rem;
+  font-size: 0.625rem;
+  vertical-align: middle;
+}
+
+.decker__contact-links {
+  margin-top: 0.375rem;
+  color: var(--deck-text-muted);
+}
+
+/* Section headings */
+.decker__section {
+  margin-bottom: 1.25rem;
+}
+
+.decker__section:last-child {
+  margin-bottom: 0;
+}
+
+.decker__section-heading {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 0.875rem;
+}
+
+.decker__section-title {
+  margin: 0;
+  padding: 0.3rem 1rem;
+  background: var(--deck-accent);
+  color: #fff;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.decker__section-heading::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: var(--deck-divider);
+}
+
+/* Profile */
+.decker__profile-text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+/* Split entries */
+.decker__entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 1rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.decker__entry:last-child {
+  margin-bottom: 0;
+}
+
+.decker__entry-meta {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--deck-text-muted);
+}
+
+.decker__entry-dates,
+.decker__entry-location {
+  margin: 0;
+}
+
+.decker__entry-location {
+  margin-top: 0.25rem;
+}
+
+.decker__entry-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.decker__entry-organization {
+  margin: 0.125rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.decker__entry-summary {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+.decker__entry-highlights {
+  margin: 0.5rem 0 0;
+  padding-left: 1.125rem;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+.decker__entry-highlights li {
+  margin-bottom: 0.25rem;
+}
+
+/* Skills */
+.decker__skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.decker__skill-item {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .decker__page {
+    padding: 0;
+  }
+
+  .decker__sheet {
+    max-width: none;
+    padding: 1.5rem 1.25rem;
+    box-shadow: none;
+  }
+
+  .decker__name {
+    font-size: 1.5rem;
+  }
+
+  .decker__entry {
+    grid-template-columns: 1fr;
+    gap: 0.375rem;
+  }
+
+  .decker__skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media print {
+  .decker__page {
+    padding: 0;
+  }
+
+  .decker__sheet {
+    max-width: none;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .decker__entry {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  }
+
+  .decker__skills-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

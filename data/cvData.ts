@@ -45,8 +45,6 @@ export const cvData: CvData = {
   },
   education: [],
   skills: [
-    { name: 'Professional CV', level: 5 },
-    { name: 'Custom Templates', level: 5 },
     { name: 'Template SDK', level: 5 },
     { name: 'Sharing', level: 4 },
     { name: 'Customize', level: 4 },

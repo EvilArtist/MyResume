@@ -1,5 +1,8 @@
 import { backgroundPatternRegister } from '@/data/backgroundPatternRegister';
 import { templateRegister } from '@/data/templateRegister';
+import { TEMPLATE_TAG } from '@/data/templateTags';
+import { ClassicSingleColumnTemplate } from '@/templates/classic-single-column/ClassicSingleColumnTemplate';
+import { DeckerTemplate } from '@/templates/decker/DeckerTemplate';
 import { GoldenCharcoalTemplate } from '@/templates/golden-charcoal/GoldenCharcoalTemplate';
 import { GreenSidebarTemplate } from '@/templates/green-sidebar/GreenSidebarTemplate';
 import { ModernTwoColumnTemplate } from '@/templates/modern-two-column/ModernTwoColumnTemplate';
@@ -21,6 +24,7 @@ templateRegister.register('modern-two-column', ModernTwoColumnTemplate);
 templateRegister.registerMeta('modern-two-column', {
   label: 'Modern two column',
   navLabel: 'Modern',
+  tags: [TEMPLATE_TAG.TWO_COLUMN, TEMPLATE_TAG.MODERN],
   defaults: {
     pageBackground: { type: 'pattern', pattern: 'light-gray-diagonal' },
     sidebarBackground: '#e5e5e5',
@@ -33,6 +37,7 @@ templateRegister.register('peach-sidebar', PeachSidebarTemplate);
 templateRegister.registerMeta('peach-sidebar', {
   label: 'Peach sidebar',
   navLabel: 'Peach',
+  tags: [TEMPLATE_TAG.TWO_COLUMN, TEMPLATE_TAG.SIDEBAR],
   defaults: {
     pageBackground: { type: 'pattern', pattern: 'brown-eggs' },
     sidebarBackground: '#e6e6e6',
@@ -45,6 +50,7 @@ templateRegister.register('yellow-sidebar', YellowSidebarTemplate);
 templateRegister.registerMeta('yellow-sidebar', {
   label: 'Yellow sidebar',
   navLabel: 'Yellow',
+  tags: [TEMPLATE_TAG.TWO_COLUMN, TEMPLATE_TAG.SIDEBAR],
   defaults: {
     pageBackground: { type: 'pattern', pattern: 'deep-ocean-glow' },
     sidebarBackground: '#2c3e50',
@@ -57,6 +63,7 @@ templateRegister.register('green-sidebar', GreenSidebarTemplate);
 templateRegister.registerMeta('green-sidebar', {
   label: 'Green sidebar',
   navLabel: 'Green',
+  tags: [TEMPLATE_TAG.TWO_COLUMN, TEMPLATE_TAG.SIDEBAR],
   defaults: {
     pageBackground: { type: 'solid', color: '#9ad5ac' },
     sidebarBackground: '#075700',
@@ -69,6 +76,7 @@ templateRegister.register('golden-charcoal', GoldenCharcoalTemplate);
 templateRegister.registerMeta('golden-charcoal', {
   label: 'Golden charcoal',
   navLabel: 'Golden',
+  tags: [TEMPLATE_TAG.TWO_COLUMN, TEMPLATE_TAG.SIDEBAR, TEMPLATE_TAG.MODERN],
   defaults: {
     pageBackground: { type: 'pattern', pattern: 'wood-003' },
     sidebarBackground: '#2d2d2d',
@@ -81,10 +89,45 @@ templateRegister.register('slate-gold', SlateGoldTemplate);
 templateRegister.registerMeta('slate-gold', {
   label: 'Slate gold',
   navLabel: 'Slate',
+  tags: [TEMPLATE_TAG.TWO_COLUMN, TEMPLATE_TAG.SIDEBAR, TEMPLATE_TAG.MODERN],
   defaults: {
     pageBackground: { type: 'pattern', pattern: 'wood-006' },
     sidebarBackground: '#2c4a63',
     accentColor: '#c4a052',
     headerBackground: '#2c4a63',
+  },
+});
+
+templateRegister.register('classic-single-column', ClassicSingleColumnTemplate);
+templateRegister.registerMeta('classic-single-column', {
+  label: 'Classic single column',
+  navLabel: 'Classic',
+  tags: [
+    TEMPLATE_TAG.ATS_FRIENDLY,
+    TEMPLATE_TAG.CLASSIC,
+    TEMPLATE_TAG.SINGLE_COLUMN,
+  ],
+  defaults: {
+    pageBackground: { type: 'solid', color: '#f0f0f0' },
+    sidebarBackground: '#cccccc',
+    accentColor: '#333333',
+    headerBackground: '#e8e8e8',
+  },
+});
+
+templateRegister.register('decker', DeckerTemplate);
+templateRegister.registerMeta('decker', {
+  label: 'Decker',
+  navLabel: 'Decker',
+  tags: [
+    TEMPLATE_TAG.ATS_FRIENDLY,
+    TEMPLATE_TAG.CLASSIC,
+    TEMPLATE_TAG.SINGLE_COLUMN,
+  ],
+  defaults: {
+    pageBackground: { type: 'solid', color: '#f0f0f0' },
+    sidebarBackground: '#e04e1b',
+    accentColor: '#e04e1b',
+    headerBackground: '#ffffff',
   },
 });
