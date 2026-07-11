@@ -7,6 +7,7 @@ out
 .env
 .env.local
 .env.*.local
+.cv-agent-token
 
 # Build
 dist
@@ -30,3 +31,9 @@ backend/
 !.vscode/extensions.json
 .idea
 .DS_Store
+
+tsconfig.tsbuildinfo
+.cursor/
+.claude/
+.vscode/
+.github/

@@ -1,9 +1,12 @@
 import { SignJWT, jwtVerify } from 'jose';
 import { config, parseJwtExpiresInSeconds } from '@/lib/config';
 
+export const AGENT_TOKEN_EXPIRES_SECONDS = 10 * 60;
+
 export interface JwtPayload {
   sub: string;
   email: string;
+  tokenType?: 'session' | 'agent';
 }
 
 function getSecretKey() {
@@ -36,11 +39,29 @@ export async function verifyAccessToken(
       return null;
     }
 
+    const tokenType =
+      payload.tokenType === 'agent' || payload.tokenType === 'session'
+        ? payload.tokenType
+        : undefined;
+
     return {
       sub: payload.sub,
       email: payload.email,
+      tokenType,
     };
   } catch {
     return null;
   }
+}
+
+export async function signAgentToken(user: {
+  id: string;
+  email: string;
+}): Promise<string> {
+  return new SignJWT({ email: user.email, tokenType: 'agent' })
+    .setProtectedHeader({ alg: 'HS256' })
+    .setSubject(user.id)
+    .setIssuedAt()
+    .setExpirationTime(`${AGENT_TOKEN_EXPIRES_SECONDS}s`)
+    .sign(getSecretKey());
 }

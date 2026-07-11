@@ -3,7 +3,7 @@ import {
   handleRouteError,
   jsonResponse,
 } from '@/lib/api-response';
-import { requireCurrentUser } from '@/lib/auth/get-current-user';
+import { requireCurrentUserForCvApi } from '@/lib/auth/get-current-user';
 import { deleteCv, getCv, updateCv } from '@/lib/services/cvs.service';
 import { updateCvSchema } from '@/lib/validation/schemas';
 
@@ -13,7 +13,7 @@ interface RouteContext {
 
 export async function GET(_request: NextRequest, context: RouteContext) {
   try {
-    const user = await requireCurrentUser();
+    const user = await requireCurrentUserForCvApi();
     const { id } = await context.params;
     const cv = await getCv(user.id, id);
     return jsonResponse(cv);
@@ -24,7 +24,7 @@ export async function GET(_request: NextRequest, context: RouteContext) {
 
 export async function PATCH(request: NextRequest, context: RouteContext) {
   try {
-    const user = await requireCurrentUser();
+    const user = await requireCurrentUserForCvApi();
     const { id } = await context.params;
     const body = updateCvSchema.parse(await request.json());
     const cv = await updateCv(user.id, id, body);
@@ -36,7 +36,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
 export async function DELETE(_request: NextRequest, context: RouteContext) {
   try {
-    const user = await requireCurrentUser();
+    const user = await requireCurrentUserForCvApi();
     const { id } = await context.params;
     const result = await deleteCv(user.id, id);
     return jsonResponse(result);

@@ -33,7 +33,7 @@ export const cvData: CvData = {
   jobTitle: 'Build your professional CV.',
   profileImage: DEMO_PROFILE_IMAGES[0],
   profile:
-    'Introduce My Resume — a modern CV builder that helps you create, customize, and share a professional resume in minutes. Pick a built-in or third-party template, edit your content, and publish a shareable link recruiters can open instantly.',
+    'Introduce My Resume — a modern CV builder that helps you create, customize, and share a professional resume in minutes. Pick a built-in or third-party template, edit your content, publish a shareable link recruiters can open instantly, and let AI agents read or update your CV through a secure API.',
   contact: {
     phone: '',
     email: 'hello@myresume.app',
@@ -45,6 +45,7 @@ export const cvData: CvData = {
   },
   education: [],
   skills: [
+    { name: 'AI Agent API', level: 5 },
     { name: 'Template SDK', level: 5 },
     { name: 'Sharing', level: 4 },
     { name: 'Customize', level: 4 },
@@ -58,6 +59,21 @@ export const cvData: CvData = {
     {
       startYear: 2026,
       endYear: null,
+      title: 'AI Agent Support',
+      company: 'V1.0.2',
+      location: 'My Resume',
+      summary:
+        'Added secure API access so AI agents such as Claude can list, read, create, and update resumes as JSON using short-lived tokens generated from the Account panel.',
+      highlights: [
+        'Added Generate Token in Account panel — issues a 10-minute Bearer token for agent API access.',
+        'Enabled Bearer auth on resume CRUD endpoints: list, get details, create, and update cvData JSON.',
+        'Shipped Python CLI scripts and a Cursor skill for agents to manage CVs without hand-rolled HTTP calls.',
+        'Documented cvData schema, token workflows, and example payloads for AI assistant integrations.',
+      ],
+    },
+    {
+      startYear: 2026,
+      endYear: 2026,
       title: 'Template SDK & Custom Templates',
       company: 'V1.0.1',
       location: 'My Resume',

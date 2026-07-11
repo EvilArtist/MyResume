@@ -1,0 +1,58 @@
+{
+  "name": "Software Engineer CV",
+  "cvData": {
+    "fullName": "Jane Doe",
+    "jobTitle": "Senior Software Engineer",
+    "profileImage": null,
+    "profile": "Experienced engineer building web applications and APIs.",
+    "contact": {
+      "phone": "+1 555 0100",
+      "email": "jane.doe@example.com",
+      "address": "San Francisco, CA",
+      "links": [
+        {
+          "id": "contact-linkedin",
+          "type": "linkedin",
+          "value": "linkedin.com/in/janedoe"
+        }
+      ]
+    },
+    "education": [
+      {
+        "startYear": 2014,
+        "endYear": 2018,
+        "degree": "B.S. Computer Science",
+        "institution": "Example University"
+      }
+    ],
+    "skills": [
+      { "name": "TypeScript", "level": 5 },
+      { "name": "Python", "level": 4 }
+    ],
+    "certifications": [],
+    "experience": [
+      {
+        "startYear": 2020,
+        "endYear": null,
+        "title": "Senior Software Engineer",
+        "company": "Example Corp",
+        "location": "Remote",
+        "summary": "Lead backend services and developer tooling.",
+        "highlights": [
+          "Shipped API platform used by internal AI agents",
+          "Reduced deployment time by 40%"
+        ]
+      }
+    ]
+  },
+  "themeConfig": {
+    "pageBackground": {
+      "type": "pattern",
+      "pattern": "light-gray-diagonal"
+    },
+    "sidebarBackground": "#e5e5e5",
+    "accentColor": "#2b2b2b",
+    "headerBackground": "#f5b792",
+    "templateId": "modern-two-column"
+  }
+}

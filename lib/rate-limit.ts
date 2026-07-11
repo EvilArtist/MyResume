@@ -46,6 +46,7 @@ export const rateLimits = {
   register: { limit: 5, windowMs: 60_000 },
   login: { limit: 10, windowMs: 60_000 },
   changePassword: { limit: 3, windowMs: 60_000 },
+  agentToken: { limit: 5, windowMs: 60_000 },
   publicCv: { limit: 30, windowMs: 60_000 },
 } as const;
 

@@ -64,3 +64,24 @@ export async function changePassword(
     body: input,
   });
 }
+
+export interface AgentTokenResponse {
+  token: string;
+  expiresAt: string;
+  expiresInSeconds: number;
+  usage: {
+    header: string;
+    baseUrl: string;
+    endpoints: Array<{
+      method: string;
+      path: string;
+      description: string;
+    }>;
+  };
+}
+
+export async function generateAgentToken(): Promise<AgentTokenResponse> {
+  return apiRequest<AgentTokenResponse>('/auth/agent-token', {
+    method: 'POST',
+  });
+}
